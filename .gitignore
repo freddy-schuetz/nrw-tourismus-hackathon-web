@@ -1,0 +1,27 @@
+# Secrets — NIEMALS committen
+# Hinweis (Web-Variante): .mcp.json wird hier BEWUSST committed — im öffentlichen
+# Template nur mit Platzhaltern. Echte Endpoints/Tokens NUR in PRIVATEN Gruppen-Repos
+# eintragen und nach dem Event rotieren (siehe docs/moderator-setup-web.md).
+.codex/config.toml
+opencode.json
+.env
+.env.local
+.env*.local
+
+# Dependencies / Build
+node_modules/
+.next/
+out/
+dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Claude Code lokal
+.claude/settings.local.json
+backup/
+
+# OS
+.DS_Store
+Thumbs.db

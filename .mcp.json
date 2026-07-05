@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "n8n-mcp": {
+      "type": "http",
+      "url": "HIER-MCP-ENDPOINT-EINSETZEN",
+      "headers": {
+        "Authorization": "Bearer HIER-TOKEN-EINSETZEN"
+      }
+    }
+  }
+}
