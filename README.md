@@ -2,6 +2,9 @@
 
 Die **Web-Variante** des Hackathon-Starters — für alle, die **nichts installieren können/wollen** (z.B. keine Admin-Rechte auf dem Firmen-Laptop). Alles läuft im Browser über **[claude.ai/code](https://claude.ai/code)**: Du beschreibst deinen Alltag/deine Idee, **Claude baut** die Automatisierung in **n8n** (und bei Bedarf eine kleine Web-Oberfläche) — **genauso wie in der Desktop-Variante**, nur ohne Installation.
 
+> 📄 **Zum ersten Mal hier? → [Schritt-für-Schritt-Anleitung als PDF](docs/Anleitung-ClaudeCode_n8n_Setup.pdf)**
+> Vom Einloggen bis zur veröffentlichten App — in einfacher Sprache, ohne Vorkenntnisse, ohne Installation. *(Auch als [druckfreundliche Version](docs/Anleitung-ClaudeCode_n8n_Setup-Druck.pdf).)*
+
 > 🧭 **Noch keine Idee — oder Idee da, aber schwer zu beschreiben?** Kein Problem: sag **„Hilf mir, meine Idee zu klären"** — Claude stellt dir ein paar einfache Fragen und macht daraus einen fertigen Bau-Plan. Ideen zum Stöbern: **[docs/tourismus-ideen.md](docs/tourismus-ideen.md)**.
 
 > ℹ️ **Kannst du installieren?** Dann ist die **Desktop-Variante** meist bequemer (lokale Vorschau deiner App). Diese Web-Variante ist der Weg **ohne Installation**.
