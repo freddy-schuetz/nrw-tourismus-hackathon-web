@@ -2,7 +2,7 @@
 
 Die **Web-Variante** des Hackathon-Starters — für alle, die **nichts installieren können/wollen** (z.B. keine Admin-Rechte auf dem Firmen-Laptop). Alles läuft im Browser über **[claude.ai/code](https://claude.ai/code)**: Du beschreibst deinen Alltag/deine Idee, **Claude baut** die Automatisierung in **n8n** (und bei Bedarf eine kleine Web-Oberfläche) — **genauso wie in der Desktop-Variante**, nur ohne Installation.
 
-> 📝 **Schon vor dem Hackathon: [Use-Case-Vorbereitung als PDF](docs/Use-Case-Vorbereitung.pdf)** — Leitfragen zum Finden deiner Idee, was du wissen & mitbringen solltest, plus ausfüllbarer Steckbrief. *(Auch als [Druckversion](docs/Use-Case-Vorbereitung-Druck.pdf).)*
+> 📝 **Schon vor dem Hackathon: [Use-Case-Vorbereitung als PDF](docs/Use-Case-Vorbereitung.pdf)** — ein paar Leitfragen (was nervt/kostet Zeit?) + womit du arbeitest (Tools & Programme), plus ein kurzer Steckbrief zum Mitbringen. Kein Technik-Wissen nötig. *(Auch als [Druckversion](docs/Use-Case-Vorbereitung-Druck.pdf).)*
 >
 > 📄 **Zum ersten Mal hier? → [Schritt-für-Schritt-Anleitung als PDF](docs/Anleitung-ClaudeCode_n8n_Setup.pdf)**
 > Vom Einloggen bis zur veröffentlichten App — in einfacher Sprache, ohne Vorkenntnisse, ohne Installation. *(Auch als [druckfreundliche Version](docs/Anleitung-ClaudeCode_n8n_Setup-Druck.pdf).)*
