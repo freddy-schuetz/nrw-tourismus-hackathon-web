@@ -2,9 +2,11 @@
   "mcpServers": {
     "n8n-mcp": {
       "type": "http",
-      "url": "HIER-MCP-ENDPOINT-EINSETZEN",
+      "url": "HIER-ZENTRALER-N8N-MCP-ENDPOINT-EINSETZEN/mcp",
       "headers": {
-        "Authorization": "Bearer HIER-TOKEN-EINSETZEN"
+        "Authorization": "Bearer HIER-SERVER-AUTH-TOKEN-EINSETZEN",
+        "x-n8n-url": "https://n8n.oi.destination.one",
+        "x-n8n-key": "HIER-DEINEN-N8N-API-KEY-EINSETZEN"
       }
     }
   }

@@ -26,14 +26,9 @@ Das war's. Deine n8n-Verbindung ist bereits aktiv (siehe nächster Abschnitt) �
 
 ## 🔌 Deine n8n-Verbindung
 
-Damit Claude echte n8n-Workflows bauen kann, ist eine **n8n-Instanz** angebunden (über die Datei `.mcp.json`, per HTTP). **Das hat die Moderation für dich vorbereitet** — meist auf einem dieser zwei Wege (deine Moderation sagt dir, welcher gilt):
+Du hast **deine eigene n8n-Instanz** — die vom Veranstalter bereitgestellte n8n (**one.intelligence**, `n8n.oi.destination.one`). Sie ist über die Datei `.mcp.json` (per HTTP) angebunden, und **die Moderation hat das für dich vorbereitet** — du musst nichts einrichten.
 
-- **Weg A — dein eigenes n8n:** Du hast (wie in der Desktop-Variante) **deine eigene n8n-Instanz**. Statt lokal etwas zu installieren, wird sie über einen kleinen Online-Dienst angebunden — die Moderation gibt dir dazu eine **Kurz-Anleitung** (deine n8n-URL + API-Key eintragen).
-- **Weg B — geteilte Hackathon-n8n:** Alle arbeiten auf einer **gemeinsamen** Hackathon-n8n-Instanz (mit Namens-/Projekt-Trennung). Dann ist **nichts weiter zu tun** — es läuft schon.
-
-Prüfen kannst du es jederzeit: sag **„prüfe die n8n-Verbindung"** (Claude ruft `n8n_health_check` auf → muss OK liefern).
-
-> 🔑 **Noch gar keine n8n-Instanz?** Auf **[n8n.io](https://n8n.io)** kostenlose **Cloud-Trial** starten (Instanz-URL notieren; in n8n unter **Settings → n8n API → Create API Key** einen Key erstellen). Für Weg A brauchst du beides.
+Prüfen kannst du es jederzeit: sag **„prüfe die n8n-Verbindung"** (Claude ruft `n8n_health_check` auf → muss OK liefern). Meldet es einen Fehler, kurz bei der Moderation melden (meist fehlt nur dein n8n-Zugang in der Konfiguration).
 
 ---
 
@@ -72,7 +67,8 @@ Skills sind Spickzettel, die Claude **von selbst** heranzieht, sobald sie zum Th
 | `examples/workflows/` | Importierbare Lern-Beispiele (alle mit Sticky-Notes-Erklärung): **`n8n-grundlagen.json`** (Grundlogik, Trigger-Arten & wichtigste Bausteine), **`ai-agent-grundlagen.json`** (KI-Agent mit Sprachmodell, Memory & Tool), **`ai-agent-datatable.json`** (KI-Agent → Antwort in eine n8n Data Table speichern), **`ai-agent-tool-webhook.json`** (KI-Agent ruft per Tool den hello-webhook auf), **`hello-webhook.json`** (Mini-Workflow). |
 | `frontend-starter/` | Lauffähige Web-App: Formular → n8n-Webhook (+ optionaler KI-Chat). |
 | `backend-example/` | Lauffähiges FastAPI-Backend (`/health` + Beispiel-Endpoint). |
-| `docs/datenbank.md` | Wann welche Datenbank (n8n Data Tables / Supabase / SQLite). |
+| `docs/hackathon-infra.md` | Architektur + Bausteine (n8n, Coolify, NocoDB, Supabase, KI) — für Organisator:innen & Neugierige. |
+| `docs/datenbank.md` | Wann welche Datenbank (allgemeine Faustregeln). |
 | `docs/tourismus-ideen.md` | Ideen-Menü: konkrete Tourismus-Use-Cases zum Stöbern. |
 | `docs/moderator-setup-web.md` | **Für Organisator:innen:** wie man diese Web-Variante vor dem Event vorbereitet. |
 
@@ -100,12 +96,12 @@ Du willst eine eigene Oberfläche? Die Skills **`frontend-build`** + **`frontend
 
 Sag z.B. *„bau mir ein Dashboard, das die Ergebnisse aus meinem n8n-Workflow anzeigt"* — Claude scaffoldet es nach diesen Konventionen.
 
-### 👀 So siehst du deine App — über Vercel (öffentliche URL)
-Im Web gibt es **keine lokale Vorschau** (`localhost` läuft nur auf einem eigenen Rechner — den hast du hier nicht). Stattdessen bekommst du **direkt eine echte, öffentliche Internet-Adresse** über **[Vercel](https://vercel.com)** — ideal für die Präsentation.
+### 👀 So siehst du deine App — öffentliche EU-Adresse (Coolify)
+Im Web gibt es **keine lokale Vorschau** (`localhost` läuft nur auf einem eigenen Rechner — den hast du hier nicht). Stattdessen bekommst du **direkt eine echte, öffentliche Internet-Adresse** — **in der EU gehostet** (über **Coolify**), ideal für die Präsentation.
 
-**So einfach ist es für dich:** Sag **„veröffentliche meine Änderungen"** (oder „zeig mir meine App"). Claude **committet und pusht** deine Änderungen — und weil dein Gruppen-Repo bereits mit Vercel verbunden ist (von der Moderation eingerichtet), erscheint deine App **automatisch** unter einer Adresse wie **`https://dein-projekt.vercel.app`**. Nach jeder Änderung einfach neu veröffentlichen lassen und die Seite neu laden.
+**So einfach ist es für dich:** Sag **„veröffentliche meine Änderungen"** (oder „zeig mir meine App"). Claude **committet und pusht** deine Änderungen — und weil dein Gruppen-Repo bereits mit dem Hosting verbunden ist (von der Moderation eingerichtet), erscheint deine App **automatisch** unter ihrer öffentlichen Adresse. Nach jeder Änderung einfach neu veröffentlichen lassen und die Seite neu laden.
 
-> Du brauchst **kein** eigenes Vercel-Konto und **nichts zu installieren** — das Hosting ist vorbereitet. Braucht deine App deine n8n-Adresse, sag es Claude; falls nötig hinterlegt die Moderation sie in den Vercel-Einstellungen.
+> Du brauchst **kein** eigenes Konto und **nichts zu installieren** — das Hosting ist vorbereitet (**EU, DSGVO**). Braucht deine App Daten, Login oder KI? Sag es Claude: **NocoDB, Supabase und ein KI-Zugang stehen bereit** (siehe „Brauche ich eine Datenbank?").
 
 ### Die Seeds zum Draufaufbauen
 - **`frontend-starter/`** — minimales Beispiel: Formular → n8n-Webhook + optionaler KI-Chat.
@@ -115,12 +111,12 @@ Im Web gibt es **keine lokale Vorschau** (`localhost` läuft nur auf einem eigen
 
 ## 🗄️ Brauche ich eine Datenbank?
 
-Meistens nicht extern. Faustregel:
-- **Daten im n8n-Workflow** → **n8n Data Tables** (eingebaut, null Setup, in der Trial dabei).
-- **Deployte App / Login / Vektoren** → **Supabase Free** (keine Kreditkarte nötig).
-- **Nur lokal** → **SQLite** (nicht auf Vercel-Serverless!).
+Meistens reicht, was schon **vorbereitet** ist (alles **EU-gehostet**) — sag Claude einfach, was du brauchst:
+- **Daten im Workflow** → **n8n Data Tables** (eingebaut, null Setup) — der Default.
+- **Sichtbares Daten-Grid** → **NocoDB** — wie eine Online-Tabelle, die Claude über n8n füllt/liest.
+- **Deployte App / Login / Vektoren** → **Supabase** (self-hosted).
 
-Details + How-to: **[`docs/datenbank.md`](docs/datenbank.md)**.
+Details + wie Claude sie anbindet: **[`docs/hackathon-infra.md`](docs/hackathon-infra.md)**.
 
 ---
 
@@ -130,7 +126,9 @@ Details + How-to: **[`docs/datenbank.md`](docs/datenbank.md)**.
 - Für den Hackathon reichen **Testdaten** — keine echten personenbezogenen Daten verarbeiten.
 
 ## 🧑‍🏫 Für Organisator:innen
-Wie man diese Web-Variante vor dem Event einrichtet (n8n-Anbindung wählen, Gruppen-Repos & Vercel vorbereiten, Live-Test) steht in **[docs/moderator-setup-web.md](docs/moderator-setup-web.md)**.
+- **Architektur-Überblick** (Claude Code Web + destination.one-n8n + EU-VPS mit Coolify/NocoDB/Supabase, was geht/nicht): **[docs/hackathon-infra.md](docs/hackathon-infra.md)**.
+- **Vorbereitung Schritt für Schritt** (Gruppen-Repos, Anbindung, Live-Test): **[docs/moderator-setup-web.md](docs/moderator-setup-web.md)**.
+- **Deploy-Rezepte** (Coolify, Multi-Tenant-n8n-mcp, NocoDB, Supabase): **[docs/deploy/](docs/deploy/)**.
 
 ## 👤 Gebaut von
 **Friedemann Schütz** — **(KI-)Automatisierung, KI-Agenten, Frontends, Infrastruktur, Datenmanagement & Prozessoptimierung** (n8n Ambassador, Essen). Beratung · Umsetzung · Workshops & Schulungen.

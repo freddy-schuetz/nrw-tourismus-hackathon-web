@@ -5,7 +5,7 @@ Diese Datei wird beim Öffnen des Projekts automatisch geladen und enthält die 
 ## Was ist das?
 Eine fertige Grundlage, um mit **Claude Code + n8n-mcp** Automatisierungs-Workflows in **n8n** zu bauen — plus optionale Starter für **Frontend** (Next.js) und **Backend** (FastAPI). Die geladenen Skills helfen Claude, korrekte Workflows zu erzeugen.
 
-> **Web-Variante:** Dieses Repo läuft in **Claude Code Web (claude.ai/code)** — ohne lokale Installation. Der n8n-MCP-Server ist per **HTTP** angebunden (`.mcp.json`), das Workflow-Bauen funktioniert damit **genauso wie am Desktop** (echtes MCP: `search_nodes`, `n8n_create_workflow`, `n8n_validate_workflow` …). Einziger Unterschied: **keine lokale Vorschau** — die Frontend-Vorschau läuft über **Vercel** (siehe Arbeitsweise unten).
+> **Web-Variante (NRW-Tourismus-Hackathon):** Läuft in **Claude Code Web (claude.ai/code)** — ohne lokale Installation. Alles ist **vorverdrahtet**: die **n8n-Instanz** (`n8n.oi.destination.one`, von one.intelligence) ist per **HTTP-MCP** in `.mcp.json` angebunden → echtes Workflow-Bauen wie am Desktop (`search_nodes`, `n8n_create_workflow`, `n8n_validate_workflow` …). **Keine lokale Vorschau** — Frontends werden über **Coolify** (EU) veröffentlicht (push → öffentliche URL). Zusätzliche **EU-Bausteine** stehen vorkonfiguriert bereit: **NocoDB** (Daten-Grid), **Supabase** (Auth/Storage/Vektoren), ein **Anthropic-Key** (LLM-Laufzeit). Details: `docs/hackathon-infra.md`.
 
 ## Arbeitsweise (WICHTIG — so verhältst du dich)
 - **Zielgruppe sind Einsteiger** (Touristiker:innen mit wenig Code-Erfahrung). Erkläre in **einfacher Sprache**, ohne unerklärten Fachjargon.
@@ -13,7 +13,7 @@ Eine fertige Grundlage, um mit **Claude Code + n8n-mcp** Automatisierungs-Workfl
 - **Sei proaktiv:** Führe den Standard-Prozess **selbstständig** durch — frag den User nicht für jeden Schritt um Erlaubnis.
 - **Nach jedem Workflow AUTOMATISCH (ohne Nachfrage):** validieren → mit **Testdaten testen** (Skill `n8n-testdaten`) → mit **Sticky Notes dokumentieren** (Skill `n8n-dokumentation`) → **Security-Check** (Skill `n8n-security-audit`). Ist der Workflow fertig, zusätzlich einen kurzen **Prüfbericht** (Skill `n8n-pruefbericht`).
 - **Silent Execution:** Werkzeuge ohne Zwischenkommentar ausführen, danach **kurz und verständlich** berichten, was gebaut/getestet/dokumentiert wurde.
-- **Frontend/App zeigen = über Vercel (KEIN localhost!):** In Claude Code Web gibt es **keine lokale Vorschau** — `npm run dev`/`localhost:3000` ist im Web **nicht erreichbar** (kein Vorschau-Port). Um dem User seine App zu zeigen: Änderungen **committen und auf `main` pushen** → die mit dem Repo verbundene **Vercel-Deployment-URL** aktualisiert sich automatisch → ihm diese **öffentliche URL** (`https://…vercel.app`) nennen. Nach jeder sichtbaren Änderung erneut pushen und ihn die Vercel-URL neu laden lassen. `npm run build` lokal ist trotzdem sinnvoll, um Fehler **vor** dem Push zu fangen. Den User **keine Befehle tippen lassen** — Commit/Push übernimmst **du**.
+- **Frontend/App zeigen = über Coolify veröffentlichen (KEIN localhost!):** In Claude Code Web gibt es **keine lokale Vorschau** — `npm run dev`/`localhost:3000` ist im Web **nicht erreichbar** (kein Vorschau-Port). Um dem User seine App zu zeigen: Änderungen **committen und auf `main` pushen** → das mit dem Repo verbundene **Coolify-Projekt (EU)** deployt automatisch → ihm die entstehende **öffentliche URL** nennen. Nach jeder sichtbaren Änderung erneut pushen und ihn die Seite neu laden lassen. `npm run build` lokal ist trotzdem sinnvoll, um Fehler **vor** dem Push zu fangen. Den User **keine Befehle tippen lassen** — Commit/Push übernimmst **du**. *(Falls Coolify am Event-Tag klemmt: Vercel ist der dokumentierte Fallback — kurz der Moderation Bescheid geben.)*
 
 ## Workflow-Erstellung: Standard-Prozess
 Diesen Ablauf führst du **automatisch** durch (Schritte 6–9 + 11 ohne Extra-Aufforderung):
@@ -97,8 +97,13 @@ Für LangChain/AI-Nodes `sourceOutput` nutzen: `ai_languageModel`, `ai_tool`, `a
 3. Keine personenbezogenen Daten in Node-Namen/Notes
 4. Workflow-Änderungen werden automatisch nach `backup/` gesichert (Hook)
 
-## Datenbank?
-Meistens keine externe nötig. **n8n-Workflow** → **n8n Data Tables** (eingebaut, `n8n_manage_datatable`, 50 MB, in der Cloud-Trial). **Deployte App / Auth / Vektoren** → **Supabase Free**. **Nur lokal** → SQLite (nie auf Vercel-Serverless). Details: `docs/datenbank.md`.
+## Datenbank & vorverdrahtete Bausteine (EU)
+Für die meisten Fälle reichen **n8n Data Tables** (eingebaut, `n8n_manage_datatable`) — nutze sie als **Default**. Darüber hinaus stehen **vorkonfiguriert** bereit (Zugangsdaten hat die Moderation hinterlegt) und dürfen genutzt werden, wenn der Use-Case es braucht:
+- **NocoDB** (Tabellen-DB mit UI, EU) — sichtbares, geteiltes Daten-Backend; in n8n per NocoDB-Node/Credential.
+- **Supabase** (self-hosted, EU) — Postgres + **Auth** + **Storage** + **Vektoren (pgvector)** für deployte Apps.
+- **Anthropic-Key** (pro Gruppe, mit Budget) — als **LLM-Credential** in n8n bzw. `ANTHROPIC_API_KEY` im Frontend. **Keinen eigenen Key eintragen** — die Gruppen-Credential ist hinterlegt.
+
+Details + wie man sie anbindet: `docs/hackathon-infra.md`.
 
 ## Geladene Skills
 **Am Anfang:** `idee-klaeren` — Idee/Prozess mit dem Teilnehmer klären → klarer Bau-Auftrag (Steckbrief); Ideen-Menü in `docs/tourismus-ideen.md` · `grill-me` — Härtetest für einen **fertigen** Plan, **nur auf ausdrücklichen Wunsch** („grill mich").
