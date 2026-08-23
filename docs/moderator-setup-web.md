@@ -4,6 +4,8 @@ Für **Organisator:innen**: wie du die Web-Variante **vor dem Event** vorbereite
 
 **Architektur-Überblick zuerst lesen:** [`hackathon-infra.md`](hackathon-infra.md). Deploy-Details stehen in [`deploy/`](deploy/).
 
+> ✅ **Live-Status (was schon läuft + der eine offene Live-Test):** [`DEPLOYMENT-STATUS.md`](DEPLOYMENT-STATUS.md). Infra steht auf `*.buildbar.at` (n8n-mcp `https://mcp.buildbar.at/mcp`, NocoDB `https://nocodb.buildbar.at`).
+
 ---
 
 ## 0. Mit one.intelligence klären (Blocker)

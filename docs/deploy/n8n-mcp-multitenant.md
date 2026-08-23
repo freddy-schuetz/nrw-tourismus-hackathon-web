@@ -23,16 +23,20 @@ docker run -d --name n8n-mcp --restart unless-stopped \
 ```
 Reverse-Proxy/Coolify legt HTTPS auf eine Subdomain → Endpoint = `https://<subdomain>/mcp`.
 
-## 2. ⚠️ Egress-Filter (PFLICHT)
-Teilnehmende besitzen den `AUTH_TOKEN` (steht in ihren Repos) → ohne Filter ließe sich der Server per `x-n8n-url` gegen **interne** Ziele lenken (SSRF). Ausgehenden Verkehr des Containers zu privaten Netzen **blockieren** (öffentliche n8n-URLs bleiben erreichbar):
+## 2. ⚠️ SSRF-Absicherung (zwei Schichten)
+Teilnehmende besitzen den `AUTH_TOKEN` (steht in ihren Repos) → ohne Schutz ließe sich der Server per `x-n8n-url` gegen **interne** Ziele lenken (SSRF).
+
+**Schicht 1 — App-Layer (primär, redeploy-fest):** n8n-mcp **≥ 2.47.4** lehnt private/link-local Tenant-URLs von sich aus ab (GHSA-4ggg-Fix). Das ist die **load-bearing** Kontrolle und deckt auch **Nachbar-Container** im selben Docker-Netz, die per L2-Bridge an iptables/DOCKER-USER **vorbeireden**. Verifizieren (muss `Invalid instance configuration` liefern):
 ```bash
-# Beispiel (Docker-Host, an dein Netz anpassen):
-iptables -I DOCKER-USER -d 10.0.0.0/8      -j DROP
-iptables -I DOCKER-USER -d 172.16.0.0/12   -j DROP
-iptables -I DOCKER-USER -d 192.168.0.0/16  -j DROP
-iptables -I DOCKER-USER -d 169.254.0.0/16  -j DROP
+# über den fertigen /mcp-Endpoint, mit x-n8n-url auf ein internes Ziel:
+#   x-n8n-url: http://10.0.0.5:5432   bzw.   http://169.254.169.254
+# Erwartung: {"error":{"code":-32602,"message":"Invalid instance configuration"}}
 ```
-(Prüfen, dass der n8n-mcp-Container dadurch **nur** noch die öffentliche `n8n.oi.destination.one` erreicht.)
+
+**Schicht 2 — Netz-Egress (defense-in-depth, für geroutete Ziele):** ausgehenden Verkehr **nur der n8n-mcp-Container-IP** zu privaten Netzen sperren.
+> ⚠️ **Kein** Blanko-`iptables -I DOCKER-USER -d 10.0.0.0/8 -j DROP` — das bricht auf einem Coolify-Host dessen **eigene** interne Netze (10.0.1.x / 172.x) und legt die Plattform lahm. Immer **auf die Container-Quell-IP scopen** und in einer **eigenen Chain**, und weil die IP sich bei jedem Redeploy ändert, per systemd-Watcher **automatisch nachtragen**.
+
+Referenz-Implementierung (systemd-Dienst `n8n-mcp-egress` + Skripte, scopet auf die Container-IP, State `NEW` → DROP nur zu RFC1918/CGNAT/Link-Local/Loopback, `ESTABLISHED,RELATED` → RETURN): siehe **[../DEPLOYMENT-STATUS.md](../DEPLOYMENT-STATUS.md)** (Abschnitt *Sicherheit*).
 
 ## 3. Test
 ```bash

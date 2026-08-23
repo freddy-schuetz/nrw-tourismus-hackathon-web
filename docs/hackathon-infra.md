@@ -2,6 +2,8 @@
 
 Dieses Dokument erklärt, **wie der NRW-Tourismus-Hackathon ohne lokale Installation** läuft, welche Bausteine bereitstehen und **warum** so entschieden wurde. Zielgruppe: **Organisator:innen & Moderation** (Teilnehmende brauchen es nicht — für sie reicht die README + das Anleitungs-PDF).
 
+> ✅ **Was tatsächlich schon LÄUFT** (Endpunkte, Verifikation, offene Punkte): **[DEPLOYMENT-STATUS.md](DEPLOYMENT-STATUS.md)** — die maßgebliche Quelle der Wahrheit. Aktuell live auf `*.buildbar.at` (n8n-mcp + NocoDB, SSL, SSRF-geprüft).
+
 ---
 
 ## Die Ausgangsfrage

@@ -2,10 +2,10 @@
   "mcpServers": {
     "n8n-mcp": {
       "type": "http",
-      "url": "HIER-ZENTRALER-N8N-MCP-ENDPOINT-EINSETZEN/mcp",
+      "url": "https://mcp.buildbar.at/mcp",
       "headers": {
         "Authorization": "Bearer HIER-SERVER-AUTH-TOKEN-EINSETZEN",
-        "x-n8n-url": "https://n8n.oi.destination.one",
+        "x-n8n-url": "HIER-DEINE-N8N-URL-EINSETZEN",
         "x-n8n-key": "HIER-DEINEN-N8N-API-KEY-EINSETZEN"
       }
     }
