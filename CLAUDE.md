@@ -24,7 +24,7 @@ Bei der **ersten Nachricht** des Teilnehmers (egal was er schreibt — z. B. „
   1. **Token holen:** Lies `.mcp.json` — die `url` hat die Form `https://hub.buildbar.at/g/<TOKEN>/mcp`. Nimm den `<TOKEN>`-Teil.
   2. `npm run build` (fängt Fehler vor dem Deploy), dann **committen und auf `main` pushen**.
   3. **Veröffentlichen:** `curl -s -X POST https://hub.buildbar.at/deploy -d "token=<TOKEN>" -d "base_dir=<Ordner der Next.js-App, z. B. /frontend-starter>"` → die JSON-Antwort enthält eine **`url`**.
-  4. Nenne dem Teilnehmer die **`url`** (erster Build dauert 1–2 Min). Für jede weitere sichtbare Änderung: erneut pushen **und** den `/deploy`-Aufruf wiederholen → Update unter derselben URL. `base_dir` ist der Ordner mit der `package.json` der App (Standard-Starter: `/frontend-starter`; eigenes Frontend im Repo-Root: `/`).
+  4. Nenne dem Teilnehmer die **`url`** und sag dazu: der **erste Build dauert einige Minuten** — solange meldet die Seite „no available server", das ist normal, einfach warten. Für jede weitere sichtbare Änderung: erneut pushen **und** den `/deploy`-Aufruf wiederholen → Update unter derselben URL. `base_dir` ist der Ordner mit der `package.json` der App (Standard-Starter: `/frontend-starter`; eigenes Frontend im Repo-Root: `/`).
 
 ## Workflow-Erstellung: Standard-Prozess
 Diesen Ablauf führst du **automatisch** durch (Schritte 6–9 + 11 ohne Extra-Aufforderung):
