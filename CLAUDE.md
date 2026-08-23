@@ -116,7 +116,10 @@ Für die meisten Fälle reichen **n8n Data Tables** (eingebaut, `n8n_manage_data
   2. Lege in **seiner** n8n eine **NocoDB-Credential** an (Host `https://nocodb.buildbar.at` + sein API-Token) und binde die **NocoDB-Nodes** ein (Zeilen lesen/schreiben).
   3. Erkläre kurz und einfach, wozu das gut ist.
 - **Frontend veröffentlichen (EU-URL):** Wenn der Teilnehmer seine App zeigen will → siehe Abschnitt **„Frontend/App zeigen"**. Er bekommt auf Wunsch eine öffentliche **`*.buildbar.at`**-Adresse.
-- **Supabase** (Postgres + Auth + Storage + Vektoren): *wird gerade bereitgestellt — bis dahin nicht anbieten.*
+- **Supabase** — geteilte self-hosted Instanz (`https://supabase.buildbar.at`, EU: Postgres + Auth + Storage + Vektoren/pgvector). Nutze es, wenn der Teilnehmer für seine **App** eine Datenbank, **Login/Auth**, Datei-**Storage** oder **Vektorsuche** braucht. So bindest du es ein:
+  1. **Tabellen anlegen/ansehen:** das **Studio** unter `https://supabase.buildbar.at` (Login stellt die **Moderation** bereit).
+  2. **Zugangsdaten:** die **Keys** (Projekt-URL, `anon`-Key fürs Frontend, `service_role`-Key für Server-/n8n-Schreibzugriff) stellt die **Moderation** bereit — frag den Teilnehmer danach. Trag sie ins Frontend ein (`NEXT_PUBLIC_SUPABASE_URL` + `anon`) bzw. als **n8n-Supabase-Credential** (`service_role`).
+  3. ⚠️ **Geteilte Instanz:** alle teilen sich **eine** Datenbank + **dieselben** Keys. Jeder legt **eigene Tabellen** an (am besten mit eindeutigem **Präfix/Schema**), **keine echten personenbezogenen Daten**, und fremde Tabellen sind sichtbar. Für den Hackathon ok — sag es klar dazu.
 
 ## Geladene Skills
 **Am Anfang:** `idee-klaeren` — Idee/Prozess mit dem Teilnehmer klären → klarer Bau-Auftrag (Steckbrief); Ideen-Menü in `docs/tourismus-ideen.md` · `grill-me` — Härtetest für einen **fertigen** Plan, **nur auf ausdrücklichen Wunsch** („grill mich").
