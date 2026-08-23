@@ -13,22 +13,25 @@ Die **Web-Variante** des Hackathon-Starters — für alle, die **nichts installi
 
 ---
 
-## ✨ So legst du los (3 Schritte, keine Installation)
+## ✨ So legst du los (keine Installation)
 
-1. **Einloggen:** Öffne **[claude.ai/code](https://claude.ai/code)** und melde dich mit dem **Zugang an, den du von der Moderation bekommst**.
-2. **Dein Projekt öffnen:** Wähle in der Oberfläche **dein vorbereitetes Gruppen-Repo** aus (die Moderation hat es für dich eingerichtet — n8n-Anbindung und Online-Hosting sind schon verbunden).
-   > ⚠️ **Wichtig:** Wähle das Repo **in der Oberfläche aus** — sag **nicht** „richte mir dieses Repo ein". (Im Web führt das zu Fehlern.)
-3. **Loslegen:** Schreib **„Hilf mir, meine Idee zu klären"** — oder, wenn du schon weißt, was du willst, beschreib es einfach direkt. Claude baut, testet, dokumentiert und sichert den Workflow **automatisch**.
+Dieses Projekt wurde über **[buildbar](https://hub.buildbar.at)** für dich angelegt — **deine eigene n8n ist schon verbunden**, du musst nichts einrichten.
 
-Das war's. Deine n8n-Verbindung ist bereits aktiv (siehe nächster Abschnitt) — du kannst **sofort** Workflows bauen lassen.
+1. **Projekt öffnen:** Öffne dieses Projekt in **[claude.ai/code](https://claude.ai/code)** (mit deinem GitHub-Account, mit dem du es angelegt hast).
+2. **Loslegen:** Tippe einfach
+   > **Los geht's**
+
+   Claude begrüßt dich, prüft die Verbindung und fragt, was du bauen möchtest. Hast du schon eine Idee? Beschreib sie direkt. Noch unsicher? Sag **„Hilf mir, meine Idee zu klären"**.
+
+Das war's — du kannst **sofort** Workflows bauen lassen. Claude baut, testet, dokumentiert und sichert alles **automatisch**.
 
 ---
 
 ## 🔌 Deine n8n-Verbindung
 
-Du hast **deine eigene n8n-Instanz** — die vom Veranstalter bereitgestellte n8n (**one.intelligence**, `n8n.oi.destination.one`). Sie ist über die Datei `.mcp.json` (per HTTP) angebunden, und **die Moderation hat das für dich vorbereitet** — du musst nichts einrichten.
+Du arbeitest mit **deiner eigenen n8n-Instanz** — die du beim Einrichten über **[buildbar](https://hub.buildbar.at)** verbunden hast. Sie ist über die Datei `.mcp.json` (per HTTP) angebunden. **Dein API-Key liegt sicher auf dem buildbar-Hub, nicht im Repo** — in der `.mcp.json` steht nur eine anonyme Verbindungs-URL.
 
-Prüfen kannst du es jederzeit: sag **„prüfe die n8n-Verbindung"** (Claude ruft `n8n_health_check` auf → muss OK liefern). Meldet es einen Fehler, kurz bei der Moderation melden (meist fehlt nur dein n8n-Zugang in der Konfiguration).
+Claude bestätigt die Verbindung automatisch bei der Begrüßung. Prüfen kannst du sie jederzeit selbst mit **„prüfe meine n8n-Verbindung"**. Meldet sie einen Fehler, richte sie über **[hub.buildbar.at](https://hub.buildbar.at)** neu ein.
 
 ---
 
@@ -63,7 +66,7 @@ Skills sind Spickzettel, die Claude **von selbst** heranzieht, sobald sie zum Th
 | Pfad | Was es ist |
 |------|-----------|
 | `CLAUDE.md` | Die Spielregeln für Claude (lädt automatisch) — sorgt dafür, dass Workflows korrekt gebaut, getestet **und automatisch dokumentiert** werden. |
-| `.mcp.json` | Die Verbindung zu deinem n8n (per HTTP) — von der Moderation vorbereitet. |
+| `.mcp.json` | Die Verbindung zu deiner n8n (per HTTP) — von buildbar erzeugt (anonyme URL, dein Key bleibt server-seitig). |
 | `examples/workflows/` | Importierbare Lern-Beispiele (alle mit Sticky-Notes-Erklärung): **`n8n-grundlagen.json`** (Grundlogik, Trigger-Arten & wichtigste Bausteine), **`ai-agent-grundlagen.json`** (KI-Agent mit Sprachmodell, Memory & Tool), **`ai-agent-datatable.json`** (KI-Agent → Antwort in eine n8n Data Table speichern), **`ai-agent-tool-webhook.json`** (KI-Agent ruft per Tool den hello-webhook auf), **`hello-webhook.json`** (Mini-Workflow). |
 | `frontend-starter/` | Lauffähige Web-App: Formular → n8n-Webhook (+ optionaler KI-Chat). |
 | `backend-example/` | Lauffähiges FastAPI-Backend (`/health` + Beispiel-Endpoint). |

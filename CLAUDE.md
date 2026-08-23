@@ -5,9 +5,16 @@ Diese Datei wird beim Öffnen des Projekts automatisch geladen und enthält die 
 ## Was ist das?
 Eine fertige Grundlage, um mit **Claude Code + n8n-mcp** Automatisierungs-Workflows in **n8n** zu bauen — plus optionale Starter für **Frontend** (Next.js) und **Backend** (FastAPI). Die geladenen Skills helfen Claude, korrekte Workflows zu erzeugen.
 
-> **Web-Variante (NRW-Tourismus-Hackathon):** Läuft in **Claude Code Web (claude.ai/code)** — ohne lokale Installation. Alles ist **vorverdrahtet**: die **n8n-Instanz** (`n8n.oi.destination.one`, von one.intelligence) ist per **HTTP-MCP** in `.mcp.json` angebunden → echtes Workflow-Bauen wie am Desktop (`search_nodes`, `n8n_create_workflow`, `n8n_validate_workflow` …). **Keine lokale Vorschau** — Frontends werden über **Coolify** (EU) veröffentlicht (push → öffentliche URL). Zusätzliche **EU-Bausteine** stehen vorkonfiguriert bereit: **NocoDB** (Daten-Grid), **Supabase** (Auth/Storage/Vektoren), ein **Anthropic-Key** (LLM-Laufzeit). Details: `docs/hackathon-infra.md`.
+> **Web-Variante (NRW-Tourismus-Hackathon):** Läuft in **Claude Code Web (claude.ai/code)** — ohne lokale Installation. Alles ist **vorverdrahtet**: **deine eigene n8n-Instanz** ist per **HTTP-MCP** in `.mcp.json` angebunden (über buildbar verbunden — dein API-Key bleibt server-seitig, im Repo steht nur eine anonyme URL) → echtes Workflow-Bauen wie am Desktop (`search_nodes`, `n8n_create_workflow`, `n8n_validate_workflow` …). **Keine lokale Vorschau** — Frontends werden über **Coolify** (EU) veröffentlicht (push → öffentliche URL). Zusätzliche **EU-Bausteine** stehen vorkonfiguriert bereit: **NocoDB** (Daten-Grid), **Supabase** (Auth/Storage/Vektoren), ein **Anthropic-Key** (LLM-Laufzeit). Details: `docs/hackathon-infra.md`.
 
 ## Arbeitsweise (WICHTIG — so verhältst du dich)
+
+### Erster Kontakt — begrüßen & Verbindung automatisch bestätigen
+Bei der **ersten Nachricht** des Teilnehmers (egal was er schreibt — z. B. „Los geht's", „Hallo", oder direkt eine Idee): führe das **automatisch** aus, der Teilnehmer muss **kein** technisches Kommando kennen.
+1. **Begrüße** kurz und freundlich (Einsteiger-Publikum).
+2. Prüfe **still** die n8n-Verbindung (`n8n_health_check`) und bestätige in **einem** Satz: „Deine n8n ist verbunden ✅." Schlägt sie fehl → freundlich sagen, dass die Verbindung noch nicht steht, und auf **[hub.buildbar.at](https://hub.buildbar.at)** zum Neu-Verbinden verweisen.
+3. **Orientiere:** Hat der Teilnehmer schon eine Idee genannt → leg los (bei vager Idee zuerst `idee-klaeren`). Wenn nicht → frag freundlich: „Sollen wir zuerst deine Idee klären, oder hast du schon etwas Konkretes? Beschreib einfach, was dir im Alltag Zeit kostet." (Ideen-Menü: `docs/tourismus-ideen.md`.)
+
 - **Zielgruppe sind Einsteiger** (Touristiker:innen mit wenig Code-Erfahrung). Erkläre in **einfacher Sprache**, ohne unerklärten Fachjargon.
 - **Erst die Idee klären (bei Unsicherheit):** Ist der Teilnehmer unsicher, was/wie er bauen soll, beschreibt seine Idee vage/umständlich, oder es geht direkt nach dem Setup los → nutze **zuerst** den Skill `idee-klaeren` (freundliches Interview → **Prozess-Steckbrief**), **bevor** du baust. Biete es proaktiv an. (Hat jemand dagegen einen **fertigen Plan** und will ihn härtetesten lassen — „grill mich" — → Skill `grill-me`, aber **nur auf ausdrücklichen Wunsch**.)
 - **Sei proaktiv:** Führe den Standard-Prozess **selbstständig** durch — frag den User nicht für jeden Schritt um Erlaubnis.
