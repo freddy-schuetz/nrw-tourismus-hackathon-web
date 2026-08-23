@@ -195,43 +195,43 @@
 <h2 class="sec">Was du brauchst</h2>
 <ul class="checklist">
   <li>Einen <strong>Browser</strong> und Internet &mdash; mehr nicht</li>
-  <li>Die <strong>Zugangsdaten</strong>, die du von der Moderation bekommst</li>
-  <li>Den Hinweis, <strong>welches Gruppen-Projekt</strong> deins ist</li>
+  <li>Eine <strong>eigene n8n-Instanz</strong> (URL + API-Key) &mdash; selbst gehostet oder vom Veranstalter</li>
+  <li>Einen <strong>eigenen GitHub-Account</strong> und einen <strong>Claude-Zugang</strong> (<a href="https://claude.ai/code">claude.ai/code</a>)</li>
 </ul>
-<p class="muted">Alles Weitere &mdash; n8n-Anbindung und Online-Hosting &mdash; hat die Moderation f&uuml;r dich vorbereitet.</p>
+<p class="muted">Mehr braucht es nicht &mdash; kein Download, keine Installation. Die n8n-Anbindung und dein Projekt-Repo richtest du in einem Schritt bei <strong>buildbar</strong> ein (Schritt&nbsp;1).</p>
 
-<div class="step-head"><span class="num">1</span><h2>Einloggen</h2></div>
+<div class="step-head"><span class="num">1</span><h2>Bei buildbar anmelden</h2></div>
 <div class="step">
-  <p>&Ouml;ffne <strong><a href="https://claude.ai/code">claude.ai/code</a></strong> im Browser und melde dich mit dem <strong>Zugang an, den du von der Moderation bekommen hast</strong>.</p>
+  <p>&Ouml;ffne <strong><a href="https://hub.buildbar.at">hub.buildbar.at</a></strong> im Browser. Trage dort deine <strong>eigene n8n-URL</strong> und deinen <strong>eigenen n8n-API-Key</strong> ein und klicke auf <strong>&bdquo;Weiter mit GitHub&ldquo;</strong>. Melde dich mit deinem <strong>eigenen GitHub-Account</strong> an und <strong>autorisiere die buildbar-App</strong>.</p>
   <div class="box">
-    <span class="t">Das ist Claude Code &mdash; nur eben im Browser</span>
-    <p>Dieselbe Umgebung wie die Desktop-App, ohne Installation: Claude arbeitet in der Cloud direkt an deinem Projekt. <strong>Deine Sitzung l&auml;uft weiter</strong>, auch wenn du den Browser schlie&szlig;t &mdash; du kannst sp&auml;ter einfach weitermachen.</p>
+    <span class="t">Was buildbar dabei f&uuml;r dich macht</span>
+    <p>buildbar verbindet <strong>deine eigene n8n</strong> und legt automatisch ein <strong>privates Projekt-Repo in deinem GitHub-Account</strong> an &mdash; erzeugt aus der Vorlage, inklusive aller Skills und Anleitungen, mit der n8n-Verbindung bereits fertig eingerichtet. Dein API-Key bleibt sicher auf dem buildbar-Server, nicht im Repo.</p>
   </div>
 </div>
 
-<div class="step-head"><span class="num">2</span><h2>Dein Projekt &ouml;ffnen</h2></div>
+<div class="step-head"><span class="num">2</span><h2>Dein Repo in claude.ai/code &ouml;ffnen</h2></div>
 <div class="step">
-  <p>W&auml;hle in der Oberfl&auml;che <strong>dein vorbereitetes Gruppen-Projekt</strong> aus der Liste. Damit ist alles verbunden: n8n-Anbindung, Zusatzwissen und das Online-Hosting deiner sp&auml;teren App.</p>
+  <p>&Ouml;ffne <strong><a href="https://claude.ai/code">claude.ai/code</a></strong> und &ouml;ffne dort das <strong>Repo, das buildbar gerade in deinem GitHub-Account angelegt hat</strong>. Darin steckt schon alles: n8n-Anbindung, Zusatzwissen und alle Anleitungen.</p>
   <div class="box warn">
-    <span class="t">&#9888; Wichtig: Projekt ausw&auml;hlen &mdash; nicht &bdquo;einrichten lassen&ldquo;</span>
-    <p>W&auml;hle dein Projekt <strong>in der Oberfl&auml;che</strong> aus. Sag <strong>nicht</strong> &bdquo;richte mir dieses Repo ein&ldquo; &mdash; im Web f&uuml;hrt das zu Fehlern, weil dabei eine fremde Kopie geladen w&uuml;rde, in die du sp&auml;ter nicht speichern kannst.</p>
+    <span class="t">&#9888; Wichtig: dein eigenes Repo &ouml;ffnen &mdash; nicht die Vorlage</span>
+    <p>&Ouml;ffne genau das <strong>private Repo aus deinem GitHub-Account</strong>. Nimm nicht die &ouml;ffentliche Vorlage &mdash; in die k&ouml;nntest du sp&auml;ter nicht speichern. <strong>Deine Sitzung l&auml;uft weiter</strong>, auch wenn du den Browser schlie&szlig;t &mdash; du kannst jederzeit weitermachen.</p>
   </div>
 </div>
 
 </div>
 
 <div class="sheet">
-<div class="step-head"><span class="num">3</span><h2>Kurz pr&uuml;fen, ob n8n verbunden ist</h2></div>
+<div class="step-head"><span class="num">3</span><h2>Mit dem Start-Prompt loslegen</h2></div>
 <div class="step">
   <div class="say">
     <span class="lbl">Das schreibst du</span>
-    <code>Pr&uuml;fe die n8n-Verbindung.</code>
+    <code>Los geht's</code>
   </div>
   <div class="box ok">
-    <span class="t">&#10003; Meldet Claude &bdquo;OK&ldquo;, bist du startklar.</span>
-    <p>Deine <strong>eigene n8n-Instanz</strong> (vom Veranstalter bereitgestellt) ist bereits verbunden &mdash; die Moderation hat das f&uuml;r dich vorbereitet, du musst nichts eintragen. Meldet die Pr&uuml;fung einen Fehler, kurz bei der Moderation melden.</p>
+    <span class="t">&#10003; Claude begr&uuml;&szlig;t dich und legt los.</span>
+    <p>Claude pr&uuml;ft still deine <strong>n8n-Verbindung</strong> (deine eigene n8n, die du bei buildbar eingetragen hast) und fragt dich dann nach deiner <strong>Idee</strong>. Meldet die Pr&uuml;fung einen Fehler, melde dich bei <strong>buildbar</strong> erneut an und pr&uuml;fe n8n-URL und API-Key.</p>
   </div>
-  <p class="muted">Schon <strong>vorverdrahtet</strong> und nutzbar, wenn dein Use-Case es braucht (alles EU-gehostet): eine <strong>Datenbank/Tabelle</strong> (NocoDB), <strong>Login/Speicher/Vektoren</strong> (Supabase) und ein <strong>KI-Zugang</strong>. Sag Claude einfach, was du brauchst &mdash; nichts selbst einrichten.</p>
+  <p class="muted">Auf Zuruf verf&uuml;gbar (nichts l&auml;uft auf Vorrat, alles EU-gehostet): eine <strong>Datenbank/Tabelle</strong> (NocoDB), <strong>Login/Speicher/Vektoren</strong> (Supabase) und ein <strong>KI-Zugang</strong>. Sag Claude einfach, was du brauchst &mdash; dann bindet er es f&uuml;r dich ein.</p>
 </div>
 
 <div class="step-head"><span class="num">4</span><h2>Deine Idee kl&auml;ren &mdash; der beste Start</h2></div>
@@ -298,24 +298,24 @@
 
   <div class="say">
     <span class="lbl">Das schreibst du</span>
-    <code>Ver&ouml;ffentliche meine &Auml;nderungen.</code>
+    <code>Ver&ouml;ffentliche meine App.</code>
   </div>
 
-  <p>Claude speichert deine &Auml;nderungen und ver&ouml;ffentlicht sie. Kurz darauf ist deine App unter einer Adresse wie <code>https://dein-projekt.vercel.app</code> erreichbar. <strong>Nach jeder &Auml;nderung</strong> einfach erneut ver&ouml;ffentlichen lassen und die Seite neu laden.</p>
+  <p>Claude speichert deine &Auml;nderungen und st&ouml;&szlig;t die Ver&ouml;ffentlichung an. Kurz darauf ist deine App unter einer Adresse wie <code>https://app-xxxx.buildbar.at</code> erreichbar. Der <strong>erste Build dauert einige Minuten</strong> (solange &bdquo;no available server&ldquo; erscheint, ist das normal). <strong>Nach jeder &Auml;nderung</strong> einfach erneut ver&ouml;ffentlichen lassen und die Seite neu laden.</p>
 
   <div class="box">
-    <span class="t">Du brauchst daf&uuml;r kein eigenes Konto</span>
-    <p>Das Hosting hat die Moderation bereits mit deinem Gruppen-Projekt verbunden. Du musst dich nirgends anmelden und nichts einrichten &mdash; nur &bdquo;ver&ouml;ffentliche meine &Auml;nderungen&ldquo; sagen.</p>
+    <span class="t">On-demand &mdash; erst wenn du es sagst</span>
+    <p>Es wird <strong>nichts auf Vorrat</strong> aufgesetzt: Erst wenn du &bdquo;ver&ouml;ffentliche meine App&ldquo; sagst, baut buildbar deine App und du bekommst eine &ouml;ffentliche Adresse. Braucht deine App Zugangsdaten (z.&nbsp;B. Supabase oder einen n8n-Webhook), gibt Claude sie beim Ver&ouml;ffentlichen automatisch mit.</p>
   </div>
 </div>
 
 <h2 class="sec">Wenn&rsquo;s mal klemmt</h2>
 <table>
   <tr><th>Das siehst du</th><th>Das hilft</th></tr>
-  <tr><td>Du findest dein Projekt nicht</td><td>Das Projekt wird <strong>in der Oberfl&auml;che ausgew&auml;hlt</strong>. Frag die Moderation, welches deins ist.</td></tr>
-  <tr><td>Fehler nach &bdquo;richte mir &hellip; ein&ldquo;</td><td>Diesen Satz im Web <strong>nicht</strong> verwenden &mdash; stattdessen das Projekt in der Liste ausw&auml;hlen und neu starten.</td></tr>
-  <tr><td>&bdquo;Pr&uuml;fe die n8n-Verbindung&ldquo; meldet einen Fehler</td><td>Kurz bei der Moderation melden &mdash; meist fehlt nur dein n8n-Zugang in der Konfiguration.</td></tr>
-  <tr><td>Ver&ouml;ffentlichen schl&auml;gt fehl</td><td>Meist fehlen Schreibrechte auf dem Projekt &rarr; kurz bei der Moderation melden.</td></tr>
+  <tr><td>Du findest dein Repo nicht</td><td>buildbar legt es <strong>automatisch in deinem GitHub-Account</strong> an (privat). &Ouml;ffne genau dieses Repo in claude.ai/code.</td></tr>
+  <tr><td>Die Anmeldung bei buildbar klemmt</td><td>Pr&uuml;fe <strong>n8n-URL</strong> und <strong>API-Key</strong>, und autorisiere bei &bdquo;Weiter mit GitHub&ldquo; die <strong>buildbar-App</strong>.</td></tr>
+  <tr><td>Claude meldet einen n8n-Verbindungsfehler</td><td>Meist stimmt n8n-URL oder API-Key nicht &mdash; bei <strong>buildbar</strong> erneut anmelden und beides pr&uuml;fen.</td></tr>
+  <tr><td>Ver&ouml;ffentlichen schl&auml;gt fehl</td><td>Der <strong>erste Build dauert einige Minuten</strong> (&bdquo;no available server&ldquo; ist normal). H&auml;lt der Fehler an, kurz bei der Moderation melden.</td></tr>
   <tr><td>Die Adresse zeigt noch den alten Stand</td><td>Kurz warten (Ver&ouml;ffentlichen dauert ein paar Sekunden), dann die Seite <strong>hart neu laden</strong> (Strg+F5 bzw. Cmd+Shift+R).</td></tr>
   <tr><td>&bdquo;localhost&ldquo; funktioniert nicht</td><td>Das ist im Web normal und kein Fehler &mdash; deine Vorschau ist die <strong>&ouml;ffentliche Adresse</strong> nach dem Ver&ouml;ffentlichen.</td></tr>
   <tr><td>Du hast dich verrannt</td><td>Einfach sagen: <em>&bdquo;das war nicht, was ich wollte &mdash; lass uns nochmal von vorn&ldquo;</em>. Du kannst Claude jederzeit unterbrechen und korrigieren.</td></tr>
@@ -327,11 +327,11 @@
 <h2 class="sec">Spickzettel &mdash; S&auml;tze, die immer funktionieren</h2>
 <table>
   <tr><th>Wenn du &hellip;</th><th>&hellip; dann sag</th></tr>
-  <tr><td>wissen willst, ob n8n verbunden ist</td><td>&bdquo;Pr&uuml;fe die n8n-Verbindung.&ldquo;</td></tr>
+  <tr><td>in deinem Repo loslegen willst</td><td>&bdquo;Los geht's&ldquo;</td></tr>
   <tr><td>noch keine oder eine unklare Idee hast</td><td>&bdquo;Hilf mir, meine Idee zu kl&auml;ren.&ldquo;</td></tr>
   <tr><td>einen fertigen Plan hast</td><td>&bdquo;Grill mich.&ldquo;</td></tr>
   <tr><td>etwas bauen willst</td><td>&bdquo;Bau mir &hellip;&ldquo; (einfach in eigenen Worten beschreiben)</td></tr>
-  <tr><td>deine App online sehen willst</td><td>&bdquo;Ver&ouml;ffentliche meine &Auml;nderungen.&ldquo;</td></tr>
+  <tr><td>deine App online sehen willst</td><td>&bdquo;Ver&ouml;ffentliche meine App.&ldquo;</td></tr>
   <tr><td>nicht mehr wei&szlig;t, was gebaut wurde</td><td>&bdquo;Erkl&auml;re mir in einfachen Worten, was mein Workflow macht.&ldquo;</td></tr>
 </table>
 

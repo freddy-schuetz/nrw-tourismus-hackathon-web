@@ -2,10 +2,12 @@
 
 Airtable-artige Tabellen-UI als **sichtbares, geteiltes Daten-Backend**. Nur nötig, wenn n8n Data Tables nicht reichen (z.B. Nicht-Techniker sollen Daten im Grid sehen/pflegen).
 
-## 1. Als Coolify-Service
+Es gibt **eine geteilte, persistente NocoDB-Instanz** in der EU: **`https://nocodb.buildbar.at`**. Sie läuft als Coolify-Service auf dem buildbar-VPS — es muss **nichts pro Gruppe** aufgesetzt werden.
+
+## 1. Betrieb (Organisation) — als Coolify-Service
 - Coolify → **Add Resource → NocoDB** (oder Docker-Image `nocodb/nocodb:latest`).
 - Persistenz: Volume für `/usr/app/data` (oder externe Postgres-DB angeben).
-- Domain: `nocodb.hack.<domain>` (SSL via Coolify).
+- Domain: `nocodb.buildbar.at` (SSL via Coolify).
 - Beim ersten Aufruf **Admin anlegen**.
 
 **Docker (falls ohne Coolify):**
@@ -16,15 +18,16 @@ docker run -d --name nocodb --restart unless-stopped \
   nocodb/nocodb:latest
 ```
 
-## 2. API-Token erzeugen
-NocoDB → **Account → Tokens → Add New Token**. Dieses Token nutzt n8n.
+## 2. Self-Service: Account + Token (Teilnehmer:in)
+- `https://nocodb.buildbar.at` öffnen und **selbst einen Account anlegen**.
+- NocoDB → **Account → Tokens → Add New Token** → **eigenes API-Token** erzeugen.
 
-## 3. In n8n einbinden (pro Teilnehmer vorbereiten)
-- In der destination.one-n8n eine **NocoDB-Credential** anlegen: Host = `https://nocodb.hack.<domain>`, API-Token = obiges Token.
-- Dann steht der **NocoDB-Node** in den Workflows bereit → Claude kann „speicher/lies das in NocoDB-Tabelle X".
+## 3. In die eigene n8n einbinden
+- Das Token Claude nennen; Claude legt in der **eigenen n8n** eine **NocoDB-Credential** an: Host = `https://nocodb.buildbar.at`, API-Token = obiges Token.
+- Dann steht der **NocoDB-Node** in den Workflows bereit → „speicher/lies das in NocoDB-Tabelle X".
 
 ## 4. Datentrennung
-Pro Gruppe eine eigene **Base** (oder eigenes Token) anlegen, damit Gruppen sich nicht in die Tabellen sehen.
+Geteilte Instanz → **eigene Base** (oder eigenes Token/Präfix) je Person, damit sich Gruppen nicht in die Tabellen sehen. **Keine echten personenbezogenen Daten** ablegen.
 
 ## Hinweis
 Für die meisten Tourismus-Fälle reichen **n8n Data Tables** ohne NocoDB. NocoDB nur, wenn eine sichtbare Tabellen-Oberfläche gewünscht ist.

@@ -2,14 +2,17 @@
 
 Postgres + **Auth** + **Storage** + **Vektoren (pgvector)**. Nur nötig, wenn eine deployte App **Login**, **Datei-Uploads** oder **semantische Suche/RAG** braucht. Für reine n8n-Workflows meist überflüssig.
 
-> **Ehrlicher Hinweis:** Supabase self-hosted ist **schwergewichtig** (mehrere Container: db, auth, storage, kong, studio …). Plane dafür Ressourcen ein (der VPS sollte insgesamt **~16 GB RAM** haben). Wenn kaum jemand Auth/Vektoren braucht → **weglassen** und bei Bedarf am Tag nachziehen.
+Es gibt **eine geteilte, self-hosted Supabase-Instanz** in der EU: **`https://supabase.buildbar.at`**. Studio-Zugang und Keys (**Project URL**, **anon-Key**, **service_role-Key**) stellt die **Moderation** bereit. **Selbst-Registrierung ist aktiv** — Nutzer:innen können sich ohne Bestätigungs-Mail anmelden.
 
-## 1. Als Coolify-Service (einfachster Weg)
+> **Geteilt-Hinweis:** Alle arbeiten auf **derselben** Instanz. Deshalb: **eigene Tabellen mit eigenem Präfix**, **keine echten personenbezogenen Daten**, **schwache Isolation**. Für Prototypen ok, nicht für Produktivdaten.
+
+## 1. Betrieb (Organisation) — als Coolify-Service
 - Coolify → **Add Resource → Supabase** (One-Click-Stack) — Coolify orchestriert die Container + SSL.
-- Domain: `supabase.hack.<domain>`.
-- Nach dem Start aus dem Coolify-/Supabase-Studio notieren: **Project URL**, **anon key**, **service_role key**, **Postgres-Connection-String**.
+- Domain: `supabase.buildbar.at`.
+- **Selbst-Registrierung aktivieren** (keine Bestätigungs-Mail), damit Teilnehmende sofort Nutzer anlegen können.
+- Aus dem Studio notieren und der Moderation bereitstellen: **Project URL**, **anon key**, **service_role key**, **Postgres-Connection-String**.
 
-**Alternativ (ohne Coolify):** offizielles `supabase/docker` Compose (`git clone`, `.env` aus `.env.example`, `docker compose up -d`).
+> **Ehrlicher Hinweis:** Supabase self-hosted ist **schwergewichtig** (mehrere Container: db, auth, storage, kong, studio …). Der VPS sollte insgesamt **~16 GB RAM** haben.
 
 ## 2. pgvector aktivieren (für RAG)
 Im SQL-Editor:
@@ -17,12 +20,14 @@ Im SQL-Editor:
 create extension if not exists vector;
 ```
 
-## 3. Einbinden (pro Teilnehmer vorbereiten)
-- **Frontend (Coolify-Env):** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (nur der **anon** key ins Frontend, **nie** service_role).
+## 3. Nutzen (Teilnehmer:in)
+- **Keys** kommen von der **Moderation** (Project URL, anon-Key, service_role-Key).
+- **Selbst-Registrierung ist an** → per anon-Key Nutzer anlegen, ohne auf eine Bestätigungs-Mail zu warten.
+- **Frontend:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (nur der **anon**-Key ins Frontend, **nie** service_role). Claude gibt sie **beim `/deploy`** als Env mit (siehe [`coolify-base.md`](coolify-base.md)).
 - **n8n:** Supabase-/Postgres-Credential mit dem Connection-String → Claude kann Daten schreiben/lesen, Vektor-Suche bauen.
 
 ## 4. Datentrennung
-Pro Gruppe ein eigenes **Schema** (oder eigene Supabase-Instanz/Projekt), je nach Isolationswunsch.
+Geteilte Instanz → **eigenes Präfix / eigenes Schema** je Person. **Keine echten personenbezogenen Daten** — die Isolation ist bewusst schwach.
 
 ## Leichtere Alternative
 Nur ein Datenspeicher ohne Auth/Vektoren gewünscht? → **NocoDB** ([`nocodb.md`](nocodb.md)) oder **n8n Data Tables** reichen und sind viel leichter zu betreiben.

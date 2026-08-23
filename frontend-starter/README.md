@@ -2,12 +2,12 @@
 
 Minimaler, lauffähiger Starter für Hackathon-Frontends.
 
-## Start (Web-Variante: Vorschau über Vercel)
+## Start (Web-Variante: Veröffentlichen auf Zuruf über Coolify)
 In Claude Code Web gibt es **keine lokale Vorschau** — `localhost` ist nicht erreichbar. So siehst du deine App:
 
-**Sag Claude *„veröffentliche meine Änderungen"*** — Claude baut (`npm run build` zur Fehlerprüfung), **committet und pusht auf `main`**; das verbundene **Vercel**-Projekt deployt automatisch und du bekommst eine **öffentliche URL** (`https://…vercel.app`). Du musst nichts tippen.
+**Sag Claude *„veröffentliche meine App"*** — Claude baut (`npm run build` zur Fehlerprüfung), **committet und pusht auf `main`** und stößt beim **buildbar-Hub** die Veröffentlichung an (`/deploy`). **Coolify** baut das Frontend (nixpacks) und du bekommst eine **öffentliche EU-URL** (`https://app-xxxx.buildbar.at`). Der **erste Build dauert einige Minuten** — solange „no available server" erscheint, ist das normal. Du musst nichts tippen.
 
-> `NEXT_PUBLIC_N8N_BASE` (deine n8n-Adresse) wird in den **Vercel-Projekt-Einstellungen** hinterlegt (von der Moderation vorbereitet). Lokales `npm run dev`/`localhost` funktioniert im Web nicht.
+> Env wird **beim Veröffentlichen mitgegeben** (nichts auf Vorrat): Braucht die App z.B. `NEXT_PUBLIC_N8N_BASE` (deine n8n-Adresse) oder Supabase-Keys, übergibt Claude sie beim `/deploy`-Aufruf. Lokales `npm run dev`/`localhost` funktioniert im Web nicht.
 
 ## Was ist drin?
 - **`/` (Muster A — n8n-Webhook):** Formular → POST an `${NEXT_PUBLIC_N8N_BASE}/webhook/hello`.
@@ -25,5 +25,5 @@ lib/ai/model.ts       LLM-Provider/Modell (Anthropic)
 ```
 
 ## Deploy
-`npm run build` muss grün sein, dann nach Vercel pushen (`NEXT_PUBLIC_N8N_BASE` als Env setzen).
+`npm run build` muss grün sein, dann auf `main` pushen und über den buildbar-Hub veröffentlichen lassen (`/deploy` → Coolify). Nötige Env (z.B. `NEXT_PUBLIC_N8N_BASE`) wird dabei mitgegeben — nichts wird auf Vorrat verbunden.
 Backend-Logik gehört nach n8n (Muster A) — für eigene Rechen-/DB-Logik siehe `../backend-example/`.

@@ -100,11 +100,11 @@ Du willst eine eigene Oberfläche? Die Skills **`frontend-build`** + **`frontend
 Sag z.B. *„bau mir ein Dashboard, das die Ergebnisse aus meinem n8n-Workflow anzeigt"* — Claude scaffoldet es nach diesen Konventionen.
 
 ### 👀 So siehst du deine App — öffentliche EU-Adresse (Coolify)
-Im Web gibt es **keine lokale Vorschau** (`localhost` läuft nur auf einem eigenen Rechner — den hast du hier nicht). Stattdessen bekommst du **direkt eine echte, öffentliche Internet-Adresse** — **in der EU gehostet** (über **Coolify**), ideal für die Präsentation.
+Im Web gibt es **keine lokale Vorschau** (`localhost` läuft nur auf einem eigenen Rechner — den hast du hier nicht). Stattdessen bekommst du **auf Zuruf eine echte, öffentliche Internet-Adresse** — **in der EU gehostet** (über **Coolify**), ideal für die Präsentation.
 
-**So einfach ist es für dich:** Sag **„veröffentliche meine Änderungen"** (oder „zeig mir meine App"). Claude **committet und pusht** deine Änderungen — und weil dein Gruppen-Repo bereits mit dem Hosting verbunden ist (von der Moderation eingerichtet), erscheint deine App **automatisch** unter ihrer öffentlichen Adresse. Nach jeder Änderung einfach neu veröffentlichen lassen und die Seite neu laden.
+**So einfach ist es für dich:** Sag **„veröffentliche meine App"** (oder „zeig mir meine App"). Claude **committet und pusht** deine Änderungen und stößt beim **buildbar-Hub** die Veröffentlichung an (`/deploy`). Coolify baut daraufhin dein Frontend (nixpacks) und du bekommst eine öffentliche Adresse wie **`https://app-xxxx.buildbar.at`**. Der **erste Build dauert einige Minuten** — solange die Meldung „no available server" erscheint, ist das **normal**, einfach kurz warten. Nach jeder Änderung einfach neu veröffentlichen lassen und die Seite neu laden.
 
-> Du brauchst **kein** eigenes Konto und **nichts zu installieren** — das Hosting ist vorbereitet (**EU, DSGVO**). Braucht deine App Daten, Login oder KI? Sag es Claude: **NocoDB, Supabase und ein KI-Zugang stehen bereit** (siehe „Brauche ich eine Datenbank?").
+> Es wird **nichts auf Vorrat** verbunden — die Veröffentlichung passiert nur, wenn du sie anstößt. Braucht deine App Daten, Login oder KI (z.B. Supabase oder einen n8n-Webhook)? Sag es Claude — er gibt die passenden Zugänge **direkt beim Veröffentlichen** mit. Du brauchst **nichts zu installieren** (**EU, DSGVO**).
 
 ### Die Seeds zum Draufaufbauen
 - **`frontend-starter/`** — minimales Beispiel: Formular → n8n-Webhook + optionaler KI-Chat.
@@ -114,10 +114,12 @@ Im Web gibt es **keine lokale Vorschau** (`localhost` läuft nur auf einem eigen
 
 ## 🗄️ Brauche ich eine Datenbank?
 
-Meistens reicht, was schon **vorbereitet** ist (alles **EU-gehostet**) — sag Claude einfach, was du brauchst:
+Meistens reicht, was schon **bereitsteht** (alles **EU-gehostet**) — sag Claude einfach, was du brauchst:
 - **Daten im Workflow** → **n8n Data Tables** (eingebaut, null Setup) — der Default.
-- **Sichtbares Daten-Grid** → **NocoDB** — wie eine Online-Tabelle, die Claude über n8n füllt/liest.
-- **Deployte App / Login / Vektoren** → **Supabase** (self-hosted).
+- **Sichtbares Daten-Grid** → **NocoDB** (geteilte Instanz `nocodb.buildbar.at`, EU, persistent) — wie eine Online-Tabelle. Self-service: Du legst dir dort selbst einen **Account + API-Token** an, dann bindet Claude das als NocoDB-Credential in deine n8n ein.
+- **App-Datenbank / Login / Dateien / Vektoren** → **Supabase** (geteilte self-hosted Instanz `supabase.buildbar.at`, EU): Postgres + Auth + Storage + pgvector. Studio-Zugang und Keys (URL, anon-Key, service_role-Key) stellt die **Moderation** bereit; **Selbst-Registrierung ist aktiv** (keine Bestätigungs-Mail nötig).
+
+> **Geteilte Instanzen:** Nutze **eigene Tabellen bzw. ein eigenes Präfix** und verarbeite **keine echten personenbezogenen Daten** — die Isolation zwischen den Teams ist bewusst schwach (nur für den Hackathon).
 
 Details + wie Claude sie anbindet: **[`docs/hackathon-infra.md`](docs/hackathon-infra.md)**.
 
@@ -125,12 +127,12 @@ Details + wie Claude sie anbindet: **[`docs/hackathon-infra.md`](docs/hackathon-
 
 ## ⚠️ Sicherheit
 - **Niemals** API-Keys (n8n, Anthropic) in Workflow-Parameter schreiben — dafür gibt es **n8n-Credentials**.
-- Der Zugang in `.mcp.json` ist von der Moderation vorbereitet und (bei geteilten Instanzen) nur für den Hackathon gedacht. Trag dort **keine** echten Kunden-Zugangsdaten ein.
-- Für den Hackathon reichen **Testdaten** — keine echten personenbezogenen Daten verarbeiten.
+- In der `.mcp.json` steht **nur eine anonyme Verbindungs-URL** (`https://hub.buildbar.at/g/<token>/mcp`) — dein **n8n-API-Key liegt server-seitig auf dem buildbar-Hub**, nicht im Repo. Dein Repo ist **privat** in deinem eigenen GitHub-Account.
+- Die geteilten Instanzen (NocoDB, Supabase) sind nur für den Hackathon gedacht: **keine echten Kunden- oder personenbezogenen Daten**, nur **Testdaten**.
 
 ## 🧑‍🏫 Für Organisator:innen
-- **Architektur-Überblick** (Claude Code Web + destination.one-n8n + EU-VPS mit Coolify/NocoDB/Supabase, was geht/nicht): **[docs/hackathon-infra.md](docs/hackathon-infra.md)**.
-- **Vorbereitung Schritt für Schritt** (Gruppen-Repos, Anbindung, Live-Test): **[docs/moderator-setup-web.md](docs/moderator-setup-web.md)**.
+- **Architektur-Überblick** (Claude Code Web + **je Person eine eigene n8n** über den **buildbar-Hub** + EU-VPS mit Coolify/NocoDB/Supabase, was geht/nicht): **[docs/hackathon-infra.md](docs/hackathon-infra.md)**.
+- **Vorbereitung Schritt für Schritt** (buildbar-Hub, Onboarding, Live-Test): **[docs/moderator-setup-web.md](docs/moderator-setup-web.md)**.
 - **Deploy-Rezepte** (Coolify, Multi-Tenant-n8n-mcp, NocoDB, Supabase): **[docs/deploy/](docs/deploy/)**.
 
 ## 👤 Gebaut von
