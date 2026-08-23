@@ -104,13 +104,15 @@ Für LangChain/AI-Nodes `sourceOutput` nutzen: `ai_languageModel`, `ai_tool`, `a
 3. Keine personenbezogenen Daten in Node-Namen/Notes
 4. Workflow-Änderungen werden automatisch nach `backup/` gesichert (Hook)
 
-## Datenbank & vorverdrahtete Bausteine (EU)
-Für die meisten Fälle reichen **n8n Data Tables** (eingebaut, `n8n_manage_datatable`) — nutze sie als **Default**. Darüber hinaus stehen **vorkonfiguriert** bereit (Zugangsdaten hat die Moderation hinterlegt) und dürfen genutzt werden, wenn der Use-Case es braucht:
-- **NocoDB** (Tabellen-DB mit UI, EU) — sichtbares, geteiltes Daten-Backend; in n8n per NocoDB-Node/Credential.
-- **Supabase** (self-hosted, EU) — Postgres + **Auth** + **Storage** + **Vektoren (pgvector)** für deployte Apps.
-- **Anthropic-Key** (pro Gruppe, mit Budget) — als **LLM-Credential** in n8n bzw. `ANTHROPIC_API_KEY` im Frontend. **Keinen eigenen Key eintragen** — die Gruppen-Credential ist hinterlegt.
+## Datenbank & EU-Bausteine — nach Bedarf einbinden
+Für die meisten Fälle reichen **n8n Data Tables** (eingebaut, `n8n_manage_datatable`) — nutze sie als **Default**. Darüber hinaus stehen geteilte EU-Bausteine bereit — **biete sie aktiv an, wenn der Use-Case sie braucht** (aber dräng sie niemandem auf):
 
-Details + wie man sie anbindet: `docs/hackathon-infra.md`.
+- **NocoDB** — sichtbares Tabellen-Backend mit UI (`https://nocodb.buildbar.at`, EU, persistent). Nutze es, wenn der Teilnehmer ein **sichtbares/geteiltes Daten-Grid** braucht (Tabelle, die man auch außerhalb von n8n ansehen/bearbeiten kann). So bindest du es ein:
+  1. Bitte den Teilnehmer, auf **`https://nocodb.buildbar.at`** einen Account anzulegen, eine **Base/Tabelle** zu erstellen und unter **Account → Tokens** einen **API-Token** zu generieren.
+  2. Lege in **seiner** n8n eine **NocoDB-Credential** an (Host `https://nocodb.buildbar.at` + sein API-Token) und binde die **NocoDB-Nodes** ein (Zeilen lesen/schreiben).
+  3. Erkläre kurz und einfach, wozu das gut ist.
+- **Frontend veröffentlichen (EU-URL):** Wenn der Teilnehmer seine App zeigen will → siehe Abschnitt **„Frontend/App zeigen"**. Er bekommt auf Wunsch eine öffentliche **`*.buildbar.at`**-Adresse.
+- **Supabase** (Postgres + Auth + Storage + Vektoren): *wird gerade bereitgestellt — bis dahin nicht anbieten.*
 
 ## Geladene Skills
 **Am Anfang:** `idee-klaeren` — Idee/Prozess mit dem Teilnehmer klären → klarer Bau-Auftrag (Steckbrief); Ideen-Menü in `docs/tourismus-ideen.md` · `grill-me` — Härtetest für einen **fertigen** Plan, **nur auf ausdrücklichen Wunsch** („grill mich").
