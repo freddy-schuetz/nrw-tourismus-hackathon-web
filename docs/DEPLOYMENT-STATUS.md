@@ -7,11 +7,11 @@
 `buildbar` ist eine **wiederverwendbare Marke** für mehrere Events/Bootcamps — je ein Domain-Paar, identische Services:
 
 - **buildbar.at** — ✅ **LIVE**, voll delegiert (nic.at → `ns1-4.helloly.com`), Wildcard `*.buildbar.at` → VPS. Trägt aktuell die gesamte Infrastruktur.
-- **buildbar.de** — ⏳ wartet auf den Registrar. Bei DENIC steht ein **A-Record-Parkeintrag (93.180.69.101)** statt einer **Nameserver-Delegation** (verwaltet über Openprovider/helloly). Sobald delegiert, je Service als **zweite Domain** in Coolify ergänzen.
+- **buildbar.de**: ✅ **LIVE** (Stand 2026-08-24), delegiert und in Coolify je Service als **zweite Domain** eingetragen. Verifiziert mit HTTP 200 und gültigem Zertifikat: `buildbar.de`, `hub.`, `mcp.`, `nocodb.`, `deploy.` sowie die App-Subdomains `app-xxxx.`. **Ausnahme:** `supabase` hängt weiterhin allein an `.at`, weil die Domain dort nur über die Coolify-UI umgestellt werden kann.
 
-Für deutsche Events läuft künftig alles zusätzlich unter `*.buildbar.de`, für österreichische unter `*.buildbar.at`.
+Für deutsche Events läuft alles zusätzlich unter `*.buildbar.de`, für österreichische unter `*.buildbar.at`. Beide Domains zeigen auf dieselben Dienste. **Teilnehmer-sichtbare Adressen nennen wir beim NRW-Tourismus-Hackathon in der `.de`-Variante**; die Endpunkt-Tabellen unten dokumentieren weiterhin den `.at`-Stand, der unverändert gültig bleibt.
 
-**Ticket-Wortlaut für den Registrar:** *„buildbar.de ist bei DENIC mit einem A-Record-Parkeintrag (93.180.69.101) statt einer Nameserver-Delegation eingetragen. Bitte die DENIC-NS-Delegation auf ns1-4.helloly.com setzen (identisch zu buildbar.at, das korrekt delegiert ist)."*
+**Ticket-Wortlaut für den Registrar (historisch, erledigt):** *„buildbar.de ist bei DENIC mit einem A-Record-Parkeintrag (93.180.69.101) statt einer Nameserver-Delegation eingetragen. Bitte die DENIC-NS-Delegation auf ns1-4.helloly.com setzen (identisch zu buildbar.at, das korrekt delegiert ist)."*
 
 ## Server & Control-Plane
 
@@ -64,11 +64,11 @@ Für deutsche Events läuft künftig alles zusätzlich unter `*.buildbar.de`, f�
    4. **PASS:** trifft die richtige n8n (liefert deren Daten). **FAIL:** Header-Fehler / falsche Instanz → claude.ai/code reicht Custom-Header nicht durch → **Fallback:** pro Gruppe ein **Single-Tenant**-n8n-mcp (feste `N8N_API_URL/KEY`, kein Header-Routing).
    > Server-seitig ist alles bewiesen (E2E-Routing an eine echte n8n funktioniert). Offen ist **nur** das Client-Verhalten von claude.ai/code.
 2. **NocoDB persistentes Volume** (1 UI-Schritt, s. o.).
-3. **buildbar.de-Delegation** beim Registrar (Ticket-Wortlaut oben). Danach je Service als zweite Domain ergänzen.
+3. ~~**buildbar.de-Delegation** beim Registrar~~ ✅ **erledigt** (2026-08-24): delegiert, je Service als zweite Domain ergänzt. **Rest-Punkt:** `supabase.buildbar.de` in der Coolify-UI nachtragen.
 4. **Optional:** Coolify-Admin-Domain `coolify.buildbar.at` (Coolify → Settings → Instance Domain). Bewusst **nicht** unbeaufsichtigt gesetzt (Lockout-Risiko).
 5. **Pro-Gruppe Anthropic-Key** mit Spend-Limit (separater Anthropic-Workspace), als n8n-Credential.
 6. **Optional (Politur):** Teilnehmer-PDF neu rendern, falls `mcp.buildbar.at` die Standard-Anbindung wird.
 
 ## buildbar.de später dranhängen (Kurzrezept)
 
-Sobald `buildbar.de` delegiert ist: Wildcard-DNS `*.buildbar.de` → `194.117.224.32` setzen (wie `.at`), dann in Coolify je App → **Domains** → **beide** eintragen, z. B. `https://mcp.buildbar.at,https://mcp.buildbar.de` → Redeploy. Let's-Encrypt stellt das zweite Zertifikat automatisch aus.
+✅ **Für `buildbar.de` bereits ausgeführt** (2026-08-24); das Rezept bleibt für weitere Domains und für den noch offenen Supabase-Eintrag stehen. Wildcard-DNS `*.buildbar.de` → `194.117.224.32` setzen (wie `.at`), dann in Coolify je App → **Domains** → **beide** eintragen, z. B. `https://mcp.buildbar.at,https://mcp.buildbar.de` → Redeploy. Let's-Encrypt stellt das zweite Zertifikat automatisch aus.

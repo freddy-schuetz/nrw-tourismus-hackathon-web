@@ -4,6 +4,8 @@ Airtable-artige Tabellen-UI als **sichtbares, geteiltes Daten-Backend**. Nur nö
 
 Es gibt **eine geteilte, persistente NocoDB-Instanz** in der EU: **`https://nocodb.buildbar.at`**. Sie läuft als Coolify-Service auf dem buildbar-VPS — es muss **nichts pro Gruppe** aufgesetzt werden.
 
+> **Hinweis zur Adresse:** Dieselbe Instanz ist zusätzlich unter **`https://nocodb.buildbar.de`** erreichbar. Bei deutschen Events, etwa dem NRW-Tourismus-Hackathon, geben wir Teilnehmenden die **`.de`**-Adresse; die `.at`-Angaben in diesem Betriebs-Rezept bleiben gültig.
+
 ## 1. Betrieb (Organisation) — als Coolify-Service
 - Coolify → **Add Resource → NocoDB** (oder Docker-Image `nocodb/nocodb:latest`).
 - Persistenz: Volume für `/usr/app/data` (oder externe Postgres-DB angeben).

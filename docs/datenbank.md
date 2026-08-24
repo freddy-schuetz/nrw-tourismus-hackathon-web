@@ -5,7 +5,7 @@ Kurz: **meistens brauchst du keine externe DB.** Wähle nach *wo die Daten leben
 | Fall | Lösung | Setup-Aufwand |
 |------|--------|---------------|
 | Daten gehören zu einem **n8n-Workflow** | **n8n Data Tables** | ⭐ null (eingebaut) |
-| **Sichtbares Grid**, Nicht-Techniker pflegen Daten | **NocoDB** (geteilt, `nocodb.buildbar.at`) | gering (Account + Token) |
+| **Sichtbares Grid**, Nicht-Techniker pflegen Daten | **NocoDB** (geteilt, `nocodb.buildbar.de`) | gering (Account + Token) |
 | **Deployte App / Login / Storage / Vektoren** | **Supabase** (geteilt, `supabase.buildbar.at`) | gering (Keys von der Moderation) |
 | **Lokaler Prototyp / ein Backend-Prozess mit Volume** | **SQLite** | null (Datei) |
 
@@ -25,7 +25,7 @@ In n8n **eingebaut** — direkt in **deiner eigenen n8n**. Keine Anmeldung, kein
 
 ## 2. NocoDB — sichtbares, geteiltes Daten-Grid
 
-Wenn Daten in einer **Airtable-artigen Oberfläche** sichtbar sein oder von **Nicht-Techniker:innen** gepflegt werden sollen. Es gibt **eine geteilte Instanz**: **`https://nocodb.buildbar.at`** (EU, persistent).
+Wenn Daten in einer **Airtable-artigen Oberfläche** sichtbar sein oder von **Nicht-Techniker:innen** gepflegt werden sollen. Es gibt **eine geteilte Instanz**: **`https://nocodb.buildbar.de`** (EU, persistent).
 
 - **Self-Service:** Account anlegen → **Account → Tokens → Add New Token** → eigenes API-Token.
 - Claude bindet das Token in **deiner eigenen n8n** als **NocoDB-Credential** ein → der **NocoDB-Node** steht in den Workflows bereit.
@@ -34,7 +34,7 @@ Wenn Daten in einer **Airtable-artigen Oberfläche** sichtbar sein oder von **Ni
 
 ## 3. Supabase — echte geteilte DB für deployte Apps
 
-Wenn eine **deployte App** (Coolify, `app-xxxx.buildbar.at`) und/oder **mehrere Dienste** eine **gemeinsame** Postgres-DB brauchen, oder du **Login/Auth**, **Storage** bzw. **Vektor-Suche (pgvector, z.B. KI-Memory)** willst. Es gibt **eine geteilte, self-hosted Instanz**: **`https://supabase.buildbar.at`** (EU).
+Wenn eine **deployte App** (Coolify, `app-xxxx.buildbar.de`) und/oder **mehrere Dienste** eine **gemeinsame** Postgres-DB brauchen, oder du **Login/Auth**, **Storage** bzw. **Vektor-Suche (pgvector, z.B. KI-Memory)** willst. Es gibt **eine geteilte, self-hosted Instanz**: **`https://supabase.buildbar.at`** (EU).
 
 - **Keys** (Project URL, anon-Key, service_role-Key) kommen von der **Moderation**; **Selbst-Registrierung ist aktiv** (keine Bestätigungs-Mail nötig).
 - Tabellen mit **eigenem Präfix** anlegen — geteilte Instanz, **schwache Isolation**, **keine echten personenbezogenen Daten**.

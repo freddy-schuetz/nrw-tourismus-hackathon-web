@@ -2,7 +2,7 @@
   "mcpServers": {
     "n8n-mcp": {
       "type": "http",
-      "url": "https://mcp.buildbar.at/mcp",
+      "url": "https://mcp.buildbar.de/mcp",
       "headers": {
         "Authorization": "Bearer HIER-SERVER-AUTH-TOKEN-EINSETZEN",
         "x-n8n-url": "HIER-DEINE-N8N-URL-EINSETZEN",

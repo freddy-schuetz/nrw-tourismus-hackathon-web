@@ -15,7 +15,9 @@ Die **Web-Variante** des Hackathon-Starters — für alle, die **nichts installi
 
 ## ✨ So legst du los (keine Installation)
 
-Dieses Projekt wurde über **[buildbar](https://hub.buildbar.at)** für dich angelegt — **deine eigene n8n ist schon verbunden**, du musst nichts einrichten.
+Dieses Projekt wurde über **[buildbar](https://hub.buildbar.de)** für dich angelegt — **deine eigene n8n ist schon verbunden**, du musst nichts einrichten.
+
+> **Adressen:** Für dieses Event gelten die **`buildbar.de`**-Adressen. Dieselbe Infrastruktur ist zusätzlich unter `buildbar.at` erreichbar, beide funktionieren. Einzige Ausnahme: **Supabase** läuft weiterhin unter `supabase.buildbar.at`.
 
 1. **Projekt öffnen:** Öffne dieses Projekt in **[claude.ai/code](https://claude.ai/code)** (mit deinem GitHub-Account, mit dem du es angelegt hast).
 2. **Loslegen:** Tippe einfach
@@ -29,9 +31,9 @@ Das war's — du kannst **sofort** Workflows bauen lassen. Claude baut, testet, 
 
 ## 🔌 Deine n8n-Verbindung
 
-Du arbeitest mit **deiner eigenen n8n-Instanz** — die du beim Einrichten über **[buildbar](https://hub.buildbar.at)** verbunden hast. Sie ist über die Datei `.mcp.json` (per HTTP) angebunden. **Dein API-Key liegt sicher auf dem buildbar-Hub, nicht im Repo** — in der `.mcp.json` steht nur eine anonyme Verbindungs-URL.
+Du arbeitest mit **deiner eigenen n8n-Instanz** — die du beim Einrichten über **[buildbar](https://hub.buildbar.de)** verbunden hast. Sie ist über die Datei `.mcp.json` (per HTTP) angebunden. **Dein API-Key liegt sicher auf dem buildbar-Hub, nicht im Repo** — in der `.mcp.json` steht nur eine anonyme Verbindungs-URL.
 
-Claude bestätigt die Verbindung automatisch bei der Begrüßung. Prüfen kannst du sie jederzeit selbst mit **„prüfe meine n8n-Verbindung"**. Meldet sie einen Fehler, richte sie über **[hub.buildbar.at](https://hub.buildbar.at)** neu ein.
+Claude bestätigt die Verbindung automatisch bei der Begrüßung. Prüfen kannst du sie jederzeit selbst mit **„prüfe meine n8n-Verbindung"**. Meldet sie einen Fehler, richte sie über **[hub.buildbar.de](https://hub.buildbar.de)** neu ein.
 
 ---
 
@@ -102,7 +104,7 @@ Sag z.B. *„bau mir ein Dashboard, das die Ergebnisse aus meinem n8n-Workflow a
 ### 👀 So siehst du deine App — öffentliche EU-Adresse (Coolify)
 Im Web gibt es **keine lokale Vorschau** (`localhost` läuft nur auf einem eigenen Rechner — den hast du hier nicht). Stattdessen bekommst du **auf Zuruf eine echte, öffentliche Internet-Adresse** — **in der EU gehostet** (über **Coolify**), ideal für die Präsentation.
 
-**So einfach ist es für dich:** Sag **„veröffentliche meine App"** (oder „zeig mir meine App"). Claude **committet und pusht** deine Änderungen und stößt beim **buildbar-Hub** die Veröffentlichung an (`/deploy`). Coolify baut daraufhin dein Frontend (nixpacks) und du bekommst eine öffentliche Adresse wie **`https://app-xxxx.buildbar.at`**. Der **erste Build dauert einige Minuten** — solange die Meldung „no available server" erscheint, ist das **normal**, einfach kurz warten. Nach jeder Änderung einfach neu veröffentlichen lassen und die Seite neu laden.
+**So einfach ist es für dich:** Sag **„veröffentliche meine App"** (oder „zeig mir meine App"). Claude **committet und pusht** deine Änderungen und stößt beim **buildbar-Hub** die Veröffentlichung an (`/deploy`). Coolify baut daraufhin dein Frontend (nixpacks) und du bekommst eine öffentliche Adresse wie **`https://app-xxxx.buildbar.de`**. Der **erste Build dauert einige Minuten** — solange die Meldung „no available server" erscheint, ist das **normal**, einfach kurz warten. Nach jeder Änderung einfach neu veröffentlichen lassen und die Seite neu laden.
 
 > Es wird **nichts auf Vorrat** verbunden — die Veröffentlichung passiert nur, wenn du sie anstößt. Braucht deine App Daten, Login oder KI (z.B. Supabase oder einen n8n-Webhook)? Sag es Claude — er gibt die passenden Zugänge **direkt beim Veröffentlichen** mit. Du brauchst **nichts zu installieren** (**EU, DSGVO**).
 
@@ -116,7 +118,7 @@ Im Web gibt es **keine lokale Vorschau** (`localhost` läuft nur auf einem eigen
 
 Meistens reicht, was schon **bereitsteht** (alles **EU-gehostet**) — sag Claude einfach, was du brauchst:
 - **Daten im Workflow** → **n8n Data Tables** (eingebaut, null Setup) — der Default.
-- **Sichtbares Daten-Grid** → **NocoDB** (geteilte Instanz `nocodb.buildbar.at`, EU, persistent) — wie eine Online-Tabelle. Self-service: Du legst dir dort selbst einen **Account + API-Token** an, dann bindet Claude das als NocoDB-Credential in deine n8n ein.
+- **Sichtbares Daten-Grid** → **NocoDB** (geteilte Instanz `nocodb.buildbar.de`, EU, persistent) — wie eine Online-Tabelle. Self-service: Du legst dir dort selbst einen **Account + API-Token** an, dann bindet Claude das als NocoDB-Credential in deine n8n ein.
 - **App-Datenbank / Login / Dateien / Vektoren** → **Supabase** (geteilte self-hosted Instanz `supabase.buildbar.at`, EU): Postgres + Auth + Storage + pgvector. Studio-Zugang und Keys (URL, anon-Key, service_role-Key) stellt die **Moderation** bereit; **Selbst-Registrierung ist aktiv** (keine Bestätigungs-Mail nötig).
 
 > **Geteilte Instanzen:** Nutze **eigene Tabellen bzw. ein eigenes Präfix** und verarbeite **keine echten personenbezogenen Daten** — die Isolation zwischen den Teams ist bewusst schwach (nur für den Hackathon).
@@ -127,7 +129,7 @@ Details + wie Claude sie anbindet: **[`docs/hackathon-infra.md`](docs/hackathon-
 
 ## ⚠️ Sicherheit
 - **Niemals** API-Keys (n8n, Anthropic) in Workflow-Parameter schreiben — dafür gibt es **n8n-Credentials**.
-- In der `.mcp.json` steht **nur eine anonyme Verbindungs-URL** (`https://hub.buildbar.at/g/<token>/mcp`) — dein **n8n-API-Key liegt server-seitig auf dem buildbar-Hub**, nicht im Repo. Dein Repo ist **privat** in deinem eigenen GitHub-Account.
+- In der `.mcp.json` steht **nur eine anonyme Verbindungs-URL** (`https://hub.buildbar.de/g/<token>/mcp`) — dein **n8n-API-Key liegt server-seitig auf dem buildbar-Hub**, nicht im Repo. Dein Repo ist **privat** in deinem eigenen GitHub-Account.
 - Die geteilten Instanzen (NocoDB, Supabase) sind nur für den Hackathon gedacht: **keine echten Kunden- oder personenbezogenen Daten**, nur **Testdaten**.
 
 ## 🧑‍🏫 Für Organisator:innen

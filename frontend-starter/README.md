@@ -5,7 +5,7 @@ Minimaler, lauffähiger Starter für Hackathon-Frontends.
 ## Start (Web-Variante: Veröffentlichen auf Zuruf über Coolify)
 In Claude Code Web gibt es **keine lokale Vorschau** — `localhost` ist nicht erreichbar. So siehst du deine App:
 
-**Sag Claude *„veröffentliche meine App"*** — Claude baut (`npm run build` zur Fehlerprüfung), **committet und pusht auf `main`** und stößt beim **buildbar-Hub** die Veröffentlichung an (`/deploy`). **Coolify** baut das Frontend (nixpacks) und du bekommst eine **öffentliche EU-URL** (`https://app-xxxx.buildbar.at`). Der **erste Build dauert einige Minuten** — solange „no available server" erscheint, ist das normal. Du musst nichts tippen.
+**Sag Claude *„veröffentliche meine App"*** — Claude baut (`npm run build` zur Fehlerprüfung), **committet und pusht auf `main`** und stößt beim **buildbar-Hub** die Veröffentlichung an (`/deploy`). **Coolify** baut das Frontend (nixpacks) und du bekommst eine **öffentliche EU-URL** (`https://app-xxxx.buildbar.de`). Der **erste Build dauert einige Minuten** — solange „no available server" erscheint, ist das normal. Du musst nichts tippen.
 
 > Env wird **beim Veröffentlichen mitgegeben** (nichts auf Vorrat): Braucht die App z.B. `NEXT_PUBLIC_N8N_BASE` (deine n8n-Adresse) oder Supabase-Keys, übergibt Claude sie beim `/deploy`-Aufruf. Lokales `npm run dev`/`localhost` funktioniert im Web nicht.
 

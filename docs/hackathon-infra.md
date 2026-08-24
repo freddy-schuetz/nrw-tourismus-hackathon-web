@@ -1,8 +1,8 @@
 # 🏗️ Hackathon-Infrastruktur — Architektur & Entscheidungen
 
-Dieses Dokument erklärt, **wie der buildbar-Hackathon ohne lokale Installation** läuft, welche Bausteine bereitstehen und **warum** so entschieden wurde. Zielgruppe: **Organisator:innen & Moderation** (Teilnehmende brauchen es nicht — für sie reicht das Onboarding auf **[hub.buildbar.at](https://hub.buildbar.at)** + die README).
+Dieses Dokument erklärt, **wie der buildbar-Hackathon ohne lokale Installation** läuft, welche Bausteine bereitstehen und **warum** so entschieden wurde. Zielgruppe: **Organisator:innen & Moderation** (Teilnehmende brauchen es nicht — für sie reicht das Onboarding auf **[hub.buildbar.de](https://hub.buildbar.de)** + die README).
 
-> ✅ **Was tatsächlich schon LÄUFT** (Endpunkte, Verifikation, offene Punkte): **[DEPLOYMENT-STATUS.md](DEPLOYMENT-STATUS.md)** — die maßgebliche Quelle der Wahrheit. Aktuell live auf `*.buildbar.at` (Hub, n8n-mcp, NocoDB, Supabase, SSL, SSRF-geprüft).
+> ✅ **Was tatsächlich schon LÄUFT** (Endpunkte, Verifikation, offene Punkte): **[DEPLOYMENT-STATUS.md](DEPLOYMENT-STATUS.md)** — die maßgebliche Quelle der Wahrheit. Aktuell live auf `*.buildbar.de` **und** `*.buildbar.at` (Hub, n8n-mcp, NocoDB, Supabase, SSL, SSRF-geprüft). Für dieses Event nennen wir Teilnehmenden die **`.de`**-Adressen; einzige Ausnahme ist Supabase, das weiterhin unter `supabase.buildbar.at` läuft.
 
 ---
 
@@ -20,26 +20,26 @@ Manche Teilnehmende **dürfen nichts installieren** (keine Admin-Rechte auf dem 
 
 ```
 Teilnehmer:in
-  1. hub.buildbar.at  → eigene n8n-URL + eigenen n8n-API-Key eintragen
+  1. hub.buildbar.de  → eigene n8n-URL + eigenen n8n-API-Key eintragen
                       → „Weiter mit GitHub" → eigenes GitHub-Login → buildbar-App autorisieren
   2. Der Hub legt automatisch ein PRIVATES GitHub-Repo im EIGENEN Account an
      (generiert aus dieser Vorlage, inkl. aller Skills/Docs; n8n-Verbindung schon auf main)
   3. Repo in claude.ai/code öffnen → „Los geht's" tippen
      → Claude begrüßt, prüft still die Verbindung, fragt nach der Idee
 
-  .mcp.json enthält NUR eine anonyme URL:  https://hub.buildbar.at/g/<TOKEN>/mcp
+  .mcp.json enthält NUR eine anonyme URL:  https://hub.buildbar.de/g/<TOKEN>/mcp
   (der n8n-API-Key liegt server-seitig auf dem Hub, NICHT im Repo)
                       │
                       ▼
    EU-VPS (24fire) mit COOLIFY (Control-Plane: SSL, Subdomains) hostet:
      • buildbar-Hub          (GitHub-OAuth · Onboarding · /deploy · Multi-Tenant-Routing)
      • Multi-Tenant-n8n-mcp   → routet per <TOKEN> an die EIGENE n8n der Person
-     • NocoDB                 https://nocodb.buildbar.at    (geteilt, self-service)
+     • NocoDB                 https://nocodb.buildbar.de    (geteilt, self-service)
      • Supabase self-hosted   https://supabase.buildbar.at  (geteilt, self-service)
 
    Frontend-Deploy on-demand:  Person sagt „veröffentliche meine App"
      → Claude commit+push + Hub-Endpoint /deploy → Coolify baut (nixpacks)
-     → öffentliche URL  https://app-xxxx.buildbar.at
+     → öffentliche URL  https://app-xxxx.buildbar.de
 ```
 
 **Nichts wird auf Vorrat verbunden.** Der Teilnehmer sagt nur „bau …", „veröffentliche meine App", „speicher das in NocoDB" — die Bausteine werden **genau dann** angebunden, wenn der Use-Case sie braucht.
@@ -50,7 +50,7 @@ Teilnehmer:in
 
 | ✅ Geht | ❌ Geht nicht |
 |--------|--------------|
-| Echtes Workflow-Bauen (`search_nodes`, `n8n_create_workflow`, `validate`, `update`) gegen die **eigene** n8n | Keine lokale Vorschau (`localhost`) → veröffentlichte App = **Coolify-URL** (`app-xxxx.buildbar.at`) |
+| Echtes Workflow-Bauen (`search_nodes`, `n8n_create_workflow`, `validate`, `update`) gegen die **eigene** n8n | Keine lokale Vorschau (`localhost`) → veröffentlichte App = **Coolify-URL** (`app-xxxx.buildbar.de`) |
 | Alle Skills + `CLAUDE.md` laden (sind Repo-Dateien) | Kein **stdio**-MCP (lokaler `npx`-Prozess) → deshalb **HTTP**-MCP über die anonyme Hub-URL |
 | Frontend bauen + veröffentlichen (on-demand `/deploy` → EU-URL) | — |
 | Sessions laufen weiter, auch wenn der Browser zu ist | — |
@@ -65,22 +65,22 @@ Teilnehmer:in
 Es gibt **keine** zentral gestellte n8n mehr. **Jede:r bringt die eigene n8n-Instanz mit** (self-hosted oder Cloud) und trägt beim Onboarding auf dem Hub **die eigene n8n-URL + den eigenen n8n-API-Key** ein. Der Hub legt den Key **server-seitig** ab und verknüpft ihn mit einem anonymen Token — so kommt **kein** Key ins Repo.
 
 ### 2. buildbar-Hub — Onboarding & Routing
-Der **Hub** (`hub.buildbar.at`) ist das Herzstück:
+Der **Hub** (`hub.buildbar.de`) ist das Herzstück:
 - **GitHub-OAuth:** „Weiter mit GitHub" → die Person meldet sich mit dem **eigenen** GitHub an und autorisiert die **buildbar-App**.
 - **Repo-Generierung:** Der Hub legt automatisch ein **privates** Repo im Account der Person an — generiert aus **dieser Vorlage** (inkl. aller Skills/Docs), mit der **n8n-Verbindung bereits auf `main`**.
-- **Token-Routing:** Der Hub stellt die anonyme MCP-URL `https://hub.buildbar.at/g/<TOKEN>/mcp` bereit und routet Anfragen hinter diesem Token an die **jeweils eigene** n8n der Person.
+- **Token-Routing:** Der Hub stellt die anonyme MCP-URL `https://hub.buildbar.de/g/<TOKEN>/mcp` bereit und routet Anfragen hinter diesem Token an die **jeweils eigene** n8n der Person.
 - **`/deploy`-Endpoint:** nimmt On-demand-Frontend-Deploys entgegen (siehe unten).
 
 ### 3. Multi-Tenant-n8n-mcp — ein zentraler Server
-Damit Claude Code Web **echte** Workflows baut, referenziert die Repo-`.mcp.json` einen **HTTP-MCP-Endpoint** — und zwar **nur** die anonyme Hub-URL `https://hub.buildbar.at/g/<TOKEN>/mcp`. Dahinter läuft czlonkowskis **n8n-mcp** im **Multi-Tenant-Modus**: **ein** Server-Deployment, das jeden Client anhand seines **Tokens** an **dessen eigene** n8n routet. Der API-Key liegt server-seitig auf dem Hub — **nie** im Repo, **keine** Custom-Header in der Teilnehmer-`.mcp.json`.
+Damit Claude Code Web **echte** Workflows baut, referenziert die Repo-`.mcp.json` einen **HTTP-MCP-Endpoint** — und zwar **nur** die anonyme Hub-URL `https://hub.buildbar.de/g/<TOKEN>/mcp`. Dahinter läuft czlonkowskis **n8n-mcp** im **Multi-Tenant-Modus**: **ein** Server-Deployment, das jeden Client anhand seines **Tokens** an **dessen eigene** n8n routet. Der API-Key liegt server-seitig auf dem Hub — **nie** im Repo, **keine** Custom-Header in der Teilnehmer-`.mcp.json`.
 → Deploy: [`deploy/n8n-mcp-multitenant.md`](deploy/n8n-mcp-multitenant.md). **Version ≥ 2.51.2 / latest** + **Egress-Filter Pflicht** (Sicherheit).
 
 ### 4. Coolify — Frontend-Deploys on-demand (EU)
-Coolify ist die **Basis-Schicht** auf dem VPS (SSL, Subdomains). Frontends werden **on-demand** veröffentlicht: Sagt die Person „veröffentliche meine App", committet + pusht Claude und ruft den Hub-Endpoint **`/deploy`** auf. Coolify baut das Frontend per **nixpacks**; Ergebnis ist eine öffentliche EU-URL `https://app-xxxx.buildbar.at`. Der **erste** Build dauert **einige Minuten** (solange „no available server" erscheint = normal). Braucht die App Env (Supabase-Keys, n8n-Webhook-URL), gibt Claude sie **beim Deploy** mit — self-hosted, DSGVO.
+Coolify ist die **Basis-Schicht** auf dem VPS (SSL, Subdomains). Frontends werden **on-demand** veröffentlicht: Sagt die Person „veröffentliche meine App", committet + pusht Claude und ruft den Hub-Endpoint **`/deploy`** auf. Coolify baut das Frontend per **nixpacks**; Ergebnis ist eine öffentliche EU-URL `https://app-xxxx.buildbar.de`. Der **erste** Build dauert **einige Minuten** (solange „no available server" erscheint = normal). Braucht die App Env (Supabase-Keys, n8n-Webhook-URL), gibt Claude sie **beim Deploy** mit — self-hosted, DSGVO.
 → Deploy: [`deploy/coolify-base.md`](deploy/coolify-base.md).
 
 ### 5. NocoDB — sichtbares Daten-Grid (EU, self-service)
-Airtable-artige Tabellen-UI als geteiltes Daten-Backend unter `https://nocodb.buildbar.at` (EU, persistent). Für „Claude, speicher/lies das in einer Tabelle" jenseits der n8n Data Tables — mit sichtbarer Oberfläche. **Self-service:** Die Person legt sich dort einen **Account + API-Token** an; Claude bindet das Token dann als **NocoDB-Credential** in der **eigenen** n8n ein.
+Airtable-artige Tabellen-UI als geteiltes Daten-Backend unter `https://nocodb.buildbar.de` (EU, persistent). Für „Claude, speicher/lies das in einer Tabelle" jenseits der n8n Data Tables — mit sichtbarer Oberfläche. **Self-service:** Die Person legt sich dort einen **Account + API-Token** an; Claude bindet das Token dann als **NocoDB-Credential** in der **eigenen** n8n ein.
 → Deploy: [`deploy/nocodb.md`](deploy/nocodb.md).
 
 ### 6. Supabase self-hosted — Auth/Storage/Vektoren (EU, self-service)
@@ -109,4 +109,4 @@ Self-hosted heißt: **ihr besitzt die Uptime am Event-Tag.** Deshalb:
 
 ## Offene Punkte
 - **Wildcard-Zertifikat:** Für ein sauberes `*.buildbar.at`-Wildcard-Cert wäre ein **DNS-Umzug zu Cloudflare** nötig (offen). Aktuell stellt Let's-Encrypt je Subdomain aus.
-- **buildbar.de:** folgt später (Registrar-Delegation). Danach jeden Service als zweite Domain in Coolify ergänzen.
+- **buildbar.de:** **erledigt**, alle Services sind zusätzlich unter `*.buildbar.de` erreichbar (Hub, n8n-mcp, NocoDB, Deploy-Subdomains). Für deutsche Events nennen wir Teilnehmenden die `.de`-Adressen. **Offen:** Supabase läuft noch unter `supabase.buildbar.at` (Domain nur über die Coolify-UI umstellbar).
