@@ -13,7 +13,7 @@ In Claude Code Web gibt es **keine lokale Vorschau** — `localhost` ist nicht e
 - **`/` (Muster A — n8n-Webhook):** Formular → POST an `${NEXT_PUBLIC_N8N_BASE}/webhook/hello`.
   Baue dazu in n8n den Workflow aus `../examples/workflows/hello-webhook.json`.
 - **`/chat` (Muster C — KI-Chat, optional):** Token-Streaming von Claude via Vercel AI SDK.
-  Braucht `ANTHROPIC_API_KEY` **und** `CHAT_ENABLED=true` in `.env.local`. Siehe Warnung unten.
+  Braucht `ANTHROPIC_API_KEY` **und** `CHAT_ENABLED=true`, siehe Warnung unten.
 
 ## ⚠️ Warnung: `/api/chat` ist ein offener KI-Proxy
 `app/api/chat/route.ts` leitet Chat-Nachrichten **ohne Login** an Claude weiter.
